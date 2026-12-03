@@ -40,7 +40,7 @@ export function renderFooter() {
             <ul style="display: flex; flex-direction: column; gap: var(--space-3); font-size: 1.02rem; color: #D4D4D8;">
               <li><a href="#work" class="nav-link" style="transition: color 0.2s; color: #D4D4D8;">Design Studies</a></li>
               <li><a href="#process" class="nav-link" style="transition: color 0.2s; color: #D4D4D8;">How We Work</a></li>
-              <li><a href="#comparison" class="nav-link" style="transition: color 0.2s; color: #D4D4D8;">Agency vs. Solonova</a></li>
+              <li><a href="#comparison" class="nav-link" style="transition: color 0.2s; color: #D4D4D8;">Compare working styles</a></li>
               <li><a href="#calculator" class="nav-link" style="transition: color 0.2s; color: #D4D4D8;">Pricing & Scope (₹ INR)</a></li>
               <li><a href="#contact" class="nav-link" style="transition: color 0.2s; color: #D4D4D8;">Start a Project</a></li>
             </ul>

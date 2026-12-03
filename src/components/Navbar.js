@@ -45,7 +45,7 @@ export function renderNavbar() {
           </a>
           <a href="#comparison" class="nav-track-item">
             <span class="track-idx">03</span>
-            <span class="track-label">Vs Agency</span>
+            <span class="track-label">Compare</span>
           </a>
           <a href="#calculator" class="nav-track-item">
             <span class="track-idx">04</span>

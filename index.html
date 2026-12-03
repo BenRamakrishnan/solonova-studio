@@ -31,6 +31,9 @@
   <link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/playfair-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" fetchpriority="high" href="./showcase/lumina-640.webp"
+    imagesrcset="./showcase/lumina-320.webp 320w, ./showcase/lumina-640.webp 640w, ./showcase/lumina-960.webp 960w"
+    imagesizes="(max-width: 860px) 92vw, 48vw" />
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"ProfessionalService","name":"SOLONOVA Studio","url":"__SITE_URL__","description":"Custom website design and web application development for Indian and global brands.","email":"ben@solonova.ai","telephone":"+918861699354","priceRange":"From INR 14,999"}
   </script>
@@ -46,7 +49,7 @@
   <canvas id="bg-canvas-3d" class="bg-canvas-3d" aria-hidden="true"></canvas>
 
   <!-- Main App Shell -->
-  <div id="app" class="flex flex-col relative z-10" style="min-height: 100vh; min-height: 100dvh;">
+  <div id="app" class="flex flex-col relative z-10" style="min-height: 100dvh;">
     <!-- Floating Island Navbar Container -->
     <header id="navbar-root" class="floating-nav-wrapper"></header>
 

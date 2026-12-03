@@ -42,27 +42,29 @@ export function initBackground3D() {
         if (!point.visible) continue;
         let sx = width / 2 + x * focal / depth;
         let sy = height / 2 - ((y - 18) * 0.885 - (z - 38) * 0.466) * focal / depth;
+        let pointerInfluence = 0;
         if (cursor.active && !reduced.matches) {
           const dx = sx - cursor.x, dy = sy - cursor.y;
-          const influence = Math.exp(-(dx * dx + dy * dy) / (radius * radius * 0.55));
-          // Screen coordinates place the deformation exactly beneath the pointer.
-          sx += dx * influence * 0.16;
-          sy += dy * influence * 0.16 - influence * 28;
+          pointerInfluence = Math.exp(-(dx * dx + dy * dy) / (radius * radius * 0.42));
+          // Keep the deformation anchored to screen space so it follows the pointer.
+          sx += dx * pointerInfluence * 0.22;
+          sy += dy * pointerInfluence * 0.22 - pointerInfluence * 42;
         }
         if (!reduced.matches) {
           for (const ripple of ripples) {
             const age = elapsed - ripple.time;
             const distance = Math.hypot(sx - ripple.x, sy - ripple.y);
             const ring = (distance - age * 220) / 35;
-            sy += Math.exp(-ring * ring) * Math.sin(ring * 2) * 22 * Math.max(0, 1 - age / 2);
+            sy += Math.exp(-ring * ring) * Math.sin(ring * 2) * 30 * Math.max(0, 1 - age / 2);
           }
         }
         point.x = sx;
         point.y = sy;
+        point.influence = pointerInfluence;
       }
     }
     ctx.lineWidth = 0.65;
-    ctx.strokeStyle = 'rgba(9, 9, 11, 0.13)';
+    ctx.strokeStyle = 'rgba(9, 9, 11, 0.1)';
     ctx.beginPath();
     function line(a, b) {
       if (!a.visible || !b.visible) return;
@@ -79,6 +81,32 @@ export function initBackground3D() {
       }
     }
     ctx.stroke();
+
+    if (cursor.active && !reduced.matches) {
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(133, 99, 36, 0.82)';
+      ctx.lineWidth = 1.3;
+      for (const point of points) {
+        const influence = point.influence || 0;
+        if (!point.visible || influence < 0.36) continue;
+        const size = 2 + influence * 2.5;
+        ctx.moveTo(point.x - size, point.y); ctx.lineTo(point.x + size, point.y);
+        ctx.moveTo(point.x, point.y - size); ctx.lineTo(point.x, point.y + size);
+      }
+      ctx.stroke();
+    }
+
+    if (!reduced.matches && ripples.length) {
+      for (const ripple of ripples) {
+        const age = elapsed - ripple.time;
+        const fade = Math.max(0, 1 - age / 2);
+        ctx.beginPath();
+        ctx.arc(ripple.x, ripple.y, 10 + age * 150, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(133, 99, 36, ${fade * 0.52})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
     ctx.strokeStyle = 'rgba(9, 9, 11, 0.23)';
     ctx.lineWidth = 0.85;
     ctx.beginPath();

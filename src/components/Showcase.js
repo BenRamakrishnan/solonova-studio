@@ -22,13 +22,9 @@ export function renderShowcase(activeCategory = 'all', focusCategory = false) {
     <section id="work" class="section">
       <div class="container">
         <!-- Section Header -->
-        <div class="section-header text-center">
-          <div class="eyebrow">
-            <span class="status-dot status-dot-gold"></span>
-            <span style="color: #09090B;">CONCEPT PORTFOLIO</span>
-          </div>
-          <h2 style="color: #09090B;">Selected Works & <span class="text-italic" style="font-style: italic; text-decoration: underline; text-decoration-color: #D4D4D8; text-underline-offset: 6px;">Design Studies</span></h2>
-          <p>Self-initiated concepts for SaaS, commerce, and service brands. Explore the visual direction and proposed experience behind each study.</p>
+        <div class="section-header work-section-header">
+          <h2>Six ideas, six distinct directions.</h2>
+          <p>Self-initiated concepts for SaaS, commerce, architecture, and digital services. Every project here is a design study, not commissioned client work.</p>
 
           <!-- Filter Pills -->
           <div class="filter-tabs" style="margin-top: var(--space-6);" role="tablist" aria-label="Filter Showcase by Category">
@@ -46,7 +42,7 @@ export function renderShowcase(activeCategory = 'all', focusCategory = false) {
         </div>
 
         <!-- Unobstructed previews with concise study details -->
-        <div class="grid-3" id="projects-grid" role="tabpanel" aria-labelledby="filter-${activeCategory}" tabindex="0">
+        <div class="project-grid" id="projects-grid" role="tabpanel" aria-labelledby="filter-${activeCategory}" tabindex="0">
           ${filteredProjects.map(p => `
             <article class="double-bezel project-card" data-project-id="${escapeHtml(p.id)}">
               <div class="double-bezel-inner project-card-inner">

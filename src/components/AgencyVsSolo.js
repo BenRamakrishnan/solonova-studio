@@ -11,7 +11,7 @@ export function renderAgencyVsSolo() {
         <div class="section-header text-center">
           <div class="eyebrow">
             <span class="status-dot status-dot-gold"></span>
-            <span style="color: #09090B;">WHY SOLONOVA PREVAILS</span>
+            <span style="color: #09090B;">THE WORKING RELATIONSHIP</span>
           </div>
           <h2 style="color: #09090B;">Traditional Agency vs. <span class="text-italic" style="font-style: italic; text-decoration: underline; text-decoration-color: var(--accent-gold); text-underline-offset: 6px;">Solo Digital Atelier</span></h2>
           <p>Choose the working relationship that fits your project. Here is how a direct founder-led studio approaches the essentials.</p>

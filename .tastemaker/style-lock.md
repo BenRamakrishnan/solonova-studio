@@ -4,7 +4,7 @@ Established 2026-10-01 from the existing site and the user's explicit instructio
 
 ## Identity and structure
 
-Retain the existing SOLONOVA mark, centered editorial hero, flowing triangular mesh with cross markers, portfolio gallery, process, comparison, INR calculator, contact, and dark footer. This is a refinement pass; structural rotation, new palettes, new logos, and registry substitutions would contradict the user brief. The vanilla-JavaScript/Vite stack remains.
+Retain the existing SOLONOVA mark, white/ink/champagne-gold palette, Playfair Display / Plus Jakarta Sans / Space Grotesk typography, triangular mesh with cross markers, portfolio gallery, process, comparison, INR calculator, contact, and dark footer. The current brief authorizes a stronger editorial hierarchy and more tangible concept presentation while keeping the brand recognizable. The vanilla-JavaScript/Vite stack remains; avoid a full rebrand, invented client proof, or removal of working business flows.
 
 ## Palette and contrast contract
 
@@ -35,7 +35,11 @@ Portfolio imagery leads: no darkening, crop, metadata overlay, or hover zoom. Sh
 
 Navigation must fit above its 1160px mobile breakpoint; release the secondary founder badge below 1381px. Menu targets remain 44px square even at 320px. Green navigation text switches to white on a dark hover surface. Calculator and form actions stay on one line at 320px; required fields are visibly marked and selectors use at least 16px text.
 
-This pass uses the existing native dialog, CSS transitions, and Canvas2D renderer. Adding a registry or animation library would increase weight without improving the required behavior. The preserved centered hero, italic serif emphasis, original mark, and existing decorative glyphs are deliberate exceptions to generic skill defaults, required by the user's preservation brief.
+This pass uses the existing native dialog, CSS transitions, and Canvas2D renderer. Adding a registry or animation library would increase weight without improving the required behavior. The original mark, palette, fonts, mesh motif, italic serif emphasis, and decorative glyphs remain deliberate brand choices.
+
+## December 3 editorial refresh
+
+The centered hero is superseded by a split, image-led composition: plain-language service proposition and two clear actions on the left, one labeled concept study on the right. The portfolio opens with a 7/5 featured row and a quieter three-column continuation. Concept disclosures remain explicit. The continuous service ticker is replaced by a static four-point principles row; do not describe the 95+ Lighthouse goal as a measured score or guarantee. The wireframe retains its existing Canvas2D architecture and pause/reduced-motion behavior, with stronger cursor deformation, warm cross markers, and a visible click ring. A restrained pointer-following halo accents the hero study on fine pointers only. This direction is pending the owner's final visual review.
 
 ## Review record
 

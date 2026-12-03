@@ -18,5 +18,15 @@
     "footer": "Existing dark three-column footer with matching serif wordmark",
     "knobs": "image-led concept cards; uncropped study previews; quiet reading backgrounds; plain buyer-facing labels; hero visibility-aware mesh",
     "brief": "Apply the design audit while preserving the original identity"
+  },
+  {
+    "date": "2026-12-03",
+    "page": "landing refresh",
+    "macrostructure": "Existing landing page, split image-led hero, studio principles, and asymmetrical concept gallery",
+    "nav": "Floating navigation with plain Compare label",
+    "hero": "Plain-language service proposition beside a responsive featured concept preview",
+    "footer": "Existing dark three-column footer and brand wordmark",
+    "knobs": "Preserved mark, palette, type, mesh, core flows; stronger pointer interaction; concept status disclosed; performance goal labeled as a target",
+    "brief": "Make the brand site feel more deliberate and premium without replacing its recognizable identity"
   }
 ]
