@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { archive, studyPath } from '../src/data/projects.js';
 
 export const defaultSiteUrl = 'https://benramakrishnan.github.io/solonova-studio/';
 
@@ -15,6 +16,10 @@ export function renderSiteMetadata(template, siteUrl, revision = 'local') {
   if (revision !== 'local' && !/^[a-f0-9]{40}$/i.test(revision)) throw new Error('Invalid build revision.');
   const canonical = normalizeSiteUrl(siteUrl);
   return template.replaceAll('__SITE_URL__', canonical)
+    .replaceAll('__STUDY_URLS__', () => archive.map(project =>
+      `  <url><loc>${new URL(studyPath(project), canonical).href}</loc></url>`).join('\n'))
+    .replaceAll('__STUDY_LINKS__', () => archive.map(project =>
+      `- [${project.displayTitle}](${new URL(studyPath(project), canonical).href})`).join('\n'))
     .replaceAll('__BUILD_REVISION__', revision)
     .replaceAll('__SOCIAL_IMAGE_URL__', new URL('og-image.jpg', canonical).href);
 }

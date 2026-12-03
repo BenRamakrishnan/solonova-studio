@@ -2,32 +2,36 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import postcss from 'postcss';
-import { projects } from '../src/data/projects.js';
-import { previewImage, previewSources } from '../src/utils/images.js';
+import { archive, studyPath } from '../src/data/projects.js';
 import { normalizeSiteUrl } from '../config/site.js';
 
 const dist = path.resolve('dist');
-const html = readFileSync(path.join(dist, 'index.html'), 'utf8');
-const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/)?.[1];
-assert.equal(canonical, normalizeSiteUrl(process.env.SITE_URL || undefined), 'canonical matches the configured deployment');
-assert.ok(!/__SITE_URL__|__SOCIAL_IMAGE_URL__|__BUILD_REVISION__/.test(html), 'metadata placeholders are resolved');
-const site = new URL(canonical);
-const structuredData = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
-assert.equal(structuredData.url, canonical);
-assert.equal(html.match(/<meta property="og:url" content="([^"]+)"/)?.[1], canonical);
-assert.equal(html.match(/<meta property="og:image" content="([^"]+)"/)?.[1], new URL('og-image.jpg', site).href);
-assert.equal(html.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1], new URL('og-image.jpg', site).href);
-if (process.env.GITHUB_SHA) assert.ok(html.includes(`name="build-revision" content="${process.env.GITHUB_SHA}"`));
+const site = new URL(normalizeSiteUrl(process.env.SITE_URL || undefined));
+const assets = new Set();
+const pages = new Map();
 
-let resources = 0;
-function verifyResource(reference, base = site) {
+function localPath(url) {
+  assert.ok(url.pathname.startsWith(site.pathname), `URL stays within the Pages subpath: ${url}`);
+  const relative = decodeURIComponent(url.pathname.slice(site.pathname.length));
+  const file = path.resolve(dist, url.pathname.endsWith('/') ? relative + 'index.html' : relative);
+  assert.ok(file.startsWith(dist + path.sep), 'resource stays inside the build directory');
+  return file;
+}
+function pageContent(url) {
+  const file = localPath(url);
+  if (!pages.has(file)) pages.set(file, readFileSync(file, 'utf8'));
+  return pages.get(file);
+}
+function verifyResource(reference, base) {
   const url = new URL(reference, base);
   if (url.origin !== site.origin) return;
-  assert.ok(url.pathname.startsWith(site.pathname), `asset stays inside the hosted project: ${reference}`);
-  const file = path.resolve(dist, decodeURIComponent(url.pathname.slice(site.pathname.length)));
-  assert.ok(file.startsWith(dist + path.sep), 'resource stays inside the build directory');
-  assert.ok(statSync(file).isFile(), `resource exists: ${reference}`);
-  resources++;
+  const file = localPath(url);
+  if (url.hash && file.endsWith('.html')) {
+    assert.ok(pageContent(url).includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `anchor has a target: ${url}`);
+  }
+  if (assets.has(file)) return;
+  assert.ok(statSync(file).isFile(), `public file exists: ${reference}`);
+  assets.add(file);
   if (file.endsWith('.css')) {
     const css = postcss.parse(readFileSync(file, 'utf8'), { from: file });
     css.walkDecls(declaration => {
@@ -35,29 +39,41 @@ function verifyResource(reference, base = site) {
     });
   }
 }
-for (const tag of html.matchAll(/<(?:script|link)\b[^>]+>/g)) {
-  if (tag[0].startsWith('<link') && !/rel="(?:icon|stylesheet|preload)"/.test(tag[0])) continue;
-  const reference = tag[0].match(/(?:src|href)="([^"]+)"/)?.[1];
-  if (reference) verifyResource(reference);
+const sitemap = readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+const discovery = readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+for (const project of [null, ...archive]) {
+  const url = new URL(project ? studyPath(project) : '', site);
+  const html = pageContent(url);
+  const image = new URL(project ? project.image : 'og-image.jpg', site).href;
+  assert.ok(!/__(?:PAGE|SITE|BUILD|SOCIAL|STUDY)_[A-Z_]+__/.test(html), 'template placeholders resolve');
+  assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], url.href);
+  assert.equal(html.match(/<meta property="og:url" content="([^"]+)"/)?.[1], url.href);
+  assert.equal(html.match(/<meta property="og:image" content="([^"]+)"/)?.[1], image);
+  assert.equal(html.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1], image);
+  assert.equal(html.match(/<h1\b/g)?.length, 1);
+  assert.ok(sitemap.includes(`<loc>${url.href}</loc>`));
+  assert.ok(discovery.includes(url.href));
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+  assert.equal(schema.url, url.href);
+  assert.equal(schema['@type'], project ? 'CreativeWork' : 'ProfessionalService');
+  if (project) assert.equal(schema.name, project.displayTitle);
+  if (process.env.GITHUB_SHA) assert.ok(html.includes(`name="build-revision" content="${process.env.GITHUB_SHA}"`));
+  verifyResource(image, url);
+  for (const match of html.matchAll(/\s(?:src|href)="([^"]+)"/g)) verifyResource(match[1], url);
+  for (const match of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const entry of match[1].split(',')) verifyResource(entry.trim().split(/\s+/)[0], url);
+  }
 }
-for (const project of projects) {
-  for (const width of [320, 640, 960]) {
-    const reference = previewImage(project.image, width);
-    verifyResource(reference);
-    const bytes = readFileSync(path.join(dist, reference));
+for (const file of assets) {
+  if (file.endsWith('.webp')) {
+    const bytes = readFileSync(file);
     assert.equal(bytes.subarray(0, 4).toString(), 'RIFF');
     assert.equal(bytes.subarray(8, 12).toString(), 'WEBP');
   }
-  assert.equal(previewSources(project.image).split(', ').length, 3);
 }
-const socialImage = readFileSync(path.join(dist, 'og-image.jpg'));
-assert.equal(socialImage.subarray(0, 3).toString('hex'), 'ffd8ff', 'social image MIME matches its extension');
-for (const name of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
-  const text = readFileSync(path.join(dist, name), 'utf8');
-  assert.ok(text.includes(canonical), `${name} points to the live site`);
-  assert.ok(!text.includes('__SITE_URL__'));
-}
+assert.equal(readFileSync(path.join(dist, 'og-image.jpg')).subarray(0, 3).toString('hex'), 'ffd8ff');
+assert.ok(readFileSync(path.join(dist, 'robots.txt'), 'utf8').includes(new URL('sitemap.xml', site).href));
 for (const name of readdirSync('src/styles').filter(name => name.endsWith('.css'))) {
   postcss.parse(readFileSync(path.join('src/styles', name), 'utf8'), { from: name });
 }
-console.log(`Production verification passed: ${resources} asset references, metadata, image signatures, discovery files, and CSS syntax.`);
+console.log(`Verified ${pages.size} static pages, ${assets.size} linked files, anchors, responsive image sources, metadata and discovery documents.`);

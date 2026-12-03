@@ -1,19 +1,10 @@
-# SOLONOVA pitch playbook
+# Walking through Solonova
 
-Current website talking points, revised 2026-10-01.
+Begin with the kind of site the visitor needs. Ben is the designer and developer they will work with through launch.
 
-## Introduction
+1. Open a relevant self-initiated study in Selected studies. Show the interface preview and explain which design decisions could carry into the visitor’s own site.
+2. Use the studio process to explain discovery, design, review, launch, and the handover of source code and Git history.
+3. Choose the build type, section count, and extras in the INR estimator. Review the business-day estimate and confirm the scope and booking terms together.
+4. Add the estimate to a brief. The visitor can edit the notes and review the draft in WhatsApp before sending.
 
-"I run SOLONOVA, an independent website design and development studio. You work directly with the founder to define the design, scope, and launch plan. We build custom websites and web apps with focused delivery sprints."
-
-## Walkthrough
-
-1. Show the existing editorial homepage and interactive mesh.
-2. Open a relevant concept study. Explain that these are self-initiated demos illustrating visual directions and proposed experiences, not verified client results.
-3. Discuss the process and the direct founder collaboration model.
-4. Select a build type, sections, and optional features in the INR estimator. Confirm that the displayed fee and business days are estimates; integrations and the kickoff date need agreement before booking.
-5. Prepare a project brief. The form creates a WhatsApp draft for the visitor to review and send.
-
-Use measured scores from docs/improvement-report.md with their local lab context. Do not promise universal 99+ scores, conversion gains, or a delivery date before agreeing the project scope. There is no Pitch Mode drawer in the current implementation.
-
-Code ownership, payment terms, and the existing warranty/guarantee are displayed on the website; confirm their application to each project when preparing the final proposal.
+The project-specific proposal confirms the fee, start date, review window, and warranty.

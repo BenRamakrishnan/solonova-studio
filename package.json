@@ -10,6 +10,7 @@
     "test": "node --test scripts/*.test.js",
     "lint": "eslint src scripts config vite.config.js eslint.config.js",
     "verify": "node scripts/verify-audit.js",
+    "test:browser": "node scripts/verify-images.mjs && node scripts/test_responsive_master.mjs",
     "check": "npm run lint && npm test && npm run build && npm run verify"
   },
   "engines": {

@@ -1,29 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
-  <!-- Outer squircle background with subtle luxury gradient & border -->
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141416"/>
-      <stop offset="100%" stop-color="#09090B"/>
-    </linearGradient>
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3F3F46" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#27272A" stop-opacity="0.4"/>
-    </linearGradient>
-    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#C5A059" flood-opacity="0.3"/>
-    </filter>
-  </defs>
-
-  <!-- Base Icon Squircle -->
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="6"/>
-
-  <!-- Fluid Architectural 'S' Glyphic Mark -->
-  <path d="M324 162C324 162 290 134 254 134C190 134 154 170 154 212C154 276 254 262 254 312C254 348 218 362 190 362C140 362 104 326 104 326" 
-        stroke="#FFFFFF" 
-        stroke-width="36" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"/>
-
-  <!-- Solonova Signature Gold Atelier Dot -->
-  <circle cx="352" cy="340" r="42" fill="#C5A059" filter="url(#goldGlow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Solonova Studio</title>
+  <rect width="64" height="64" rx="13" fill="#261c29"/>
+  <path d="M36 8C30 4 18 6 11 12C5 17 6 21 11 22C16 23 28 16 34 17C41 18 40 25 34 31C26 39 13 42 7 37M33 10C28 8 19 10 13 15C10 17 10 19 13 19C18 19 26 14 33 14C42 14 45 19 42 26M9 34C14 37 25 33 31 28C34 25 34 23 31 23C26 23 18 29 11 29C3 29 1 24 3 18" transform="translate(7 8) scale(1.12)" stroke="#ff7051" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

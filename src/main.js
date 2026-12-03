@@ -1,71 +1,42 @@
-import './styles/main.css';
+import { initOrbit } from './interactions/orbit.js';
+import { initBrief } from './interactions/brief.js';
+import { initEstimate } from './interactions/estimate.js';
 
-import { renderNavbar } from './components/Navbar.js';
-import { renderHero } from './components/Hero.js';
-import { initBackground3D } from './components/Background3D.js';
-import { renderMetrics } from './components/MetricsBar.js';
-import { renderShowcase } from './components/Showcase.js';
-import { renderVibeProcess } from './components/VibeProcess.js';
-import { renderAgencyVsSolo } from './components/AgencyVsSolo.js';
-import { renderScopeCalculator } from './components/ScopeCalculator.js';
-import { renderProjectModal } from './components/ProjectModal.js';
-import { renderContactSection } from './components/ContactSection.js';
-import { renderFooter } from './components/Footer.js';
-import { mountComponent } from './utils/mount.js';
-
-function initApp() {
-  const components = [
-    ['navigation', renderNavbar, 'navbar-root'],
-    ['hero', renderHero, 'hero-root'],
-    ['service targets', renderMetrics, 'metrics-root'],
-    ['concept dialog', renderProjectModal, 'modal-root'],
-    ['portfolio', renderShowcase, 'showcase-root'],
-    ['process', renderVibeProcess, 'process-root'],
-    ['comparison', renderAgencyVsSolo, 'comparison-root'],
-    ['scope estimator', renderScopeCalculator, 'calculator-root'],
-    ['inquiry form', renderContactSection, 'contact-root'],
-    ['footer', renderFooter, 'footer-root']
-  ];
-  for (const [name, render, rootId] of components) mountComponent(name, render, rootId);
-  mountComponent('scroll reveals', setupScrollReveal, 'app', { optional: true });
-  // Paint useful content before starting the optional decorative wireframe.
-  requestAnimationFrame(() => mountComponent('wireframe', initBackground3D, 'app', { optional: true }));
-}
-
-function setupScrollReveal() {
-  // Respect user preference for reduced motion
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
-
-  if (!('IntersectionObserver' in window)) {
-    return;
-  }
-
-  const observerOptions = {
-    threshold: 0.05,
-    rootMargin: '0px 0px -30px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  // Target ONLY below-the-fold section cards; NEVER target hero, modals, drawers, or floating nav!
-  document.querySelectorAll('main section:not(#hero-root) .double-bezel').forEach(el => {
-    el.classList.add('reveal-on-scroll');
-    observer.observe(el);
+function initMenu() {
+  const menu = document.querySelector('.small-nav');
+  const toggle = menu.querySelector('summary');
+  document.addEventListener('click', event => {
+    if (!menu.open) return;
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 701px)').addEventListener('change', () => { menu.open = false; });
 }
-
-// Boot on DOM ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initApp);
-} else {
-  initApp();
+function initWork() {
+  const filter = document.querySelector('#work-filter');
+  if (!filter) return;
+  const list = document.querySelector('.work-list');
+  const items = [...list.children];
+  function filterWork() {
+    let count = 0;
+    for (const item of items) {
+      item.hidden = filter.value !== 'all' && item.dataset.category !== filter.value;
+      if (!item.hidden) count++;
+    }
+    list.classList.toggle('filtered', filter.value !== 'all');
+    document.getElementById('filter-status').textContent = `${count} ${count === 1 ? 'study' : 'studies'} shown.`;
+  }
+  filter.addEventListener('change', filterWork);
+  filterWork();
+  filter.closest('.archive-tools').hidden = false;
 }
+initMenu();
+initWork();
+initBrief();
+initEstimate();
+initOrbit(document.querySelector('.orbit-stage'));

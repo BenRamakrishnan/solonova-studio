@@ -1,6 +1,6 @@
-# SOLONOVA Studio
+# Solonova Studio
 
-Website design studio landing page built with vanilla JavaScript, modular CSS, and Vite. The six portfolio entries are self-initiated concept/demo studies.
+An independent web design studio website with a tactile cover, six self-initiated portfolio studies, and a live INR estimate that carries into a WhatsApp brief. [Live website](https://benramakrishnan.github.io/solonova-studio/)
 
 ## Development
 
@@ -11,36 +11,25 @@ npm ci
 npm run dev
 ```
 
-Run the complete automated gate before publishing:
+To validate, build, and preview the production site locally, run the following commands. Browser checks use an installed Chrome. Set `CHROME_PATH` if its executable is in a custom location.
 
 ```sh
 npm run check
+npm run test:browser
+npm run preview -- --host 127.0.0.1 --port 4173
 ```
 
-This runs ESLint, behavioral Node tests, the production build, and asset/metadata/CSS verification. Preview production output with `npm run preview -- --host 127.0.0.1 --port 4173`.
+The automated gate checks lint, behavior, the static build, page links, responsive images, metadata, and discovery files. The browser suite serves the build under a GitHub Pages project path and checks all studies, mobile layouts, keyboard interaction, reduced motion, and the editable inquiry flow. Set `PREVIEW_URL` to run that suite against another deployment.
 
-## GitHub Pages
+## Publishing
 
-The live project URL is https://benramakrishnan.github.io/solonova-studio/. Repository Settings → Pages must use **GitHub Actions**. A push to `main` installs from the lockfile, runs the complete gate, uploads `dist`, and deploys it. Dependencies used by the workflow are pinned to reviewed action commits.
+Pushing to `main` runs the GitHub Pages workflow. It uses the Pages configuration for `SITE_URL` and records the commit in each document’s `build-revision` meta tag. Set `SITE_URL` when building for a different host.
 
-The workflow takes `SITE_URL` from the Pages configuration. `config/site.js` uses it for the canonical link, social image, structured data, sitemap, robots file, and llms.txt. For another host, set `SITE_URL` to its public URL before building; the path is preserved, including GitHub project subpaths. Asset URLs retain the existing relative Vite base. `build-revision` metadata records the deployed Git commit.
+## Maintaining the site
 
-## Structure and verification
+- [Architecture and build](docs/architecture.md)
+- [Design direction, references and artwork](DESIGN.md)
+- [Product brief](PRODUCT.md)
+- [Typography and color](docs/design-tokens.md)
 
-- `src/components/`: page sections and interactions.
-- `src/data/`: owner-confirmed concept portfolio and comparison copy.
-- `src/utils/`: contact links, safe text, scope arithmetic, focus/scroll, and guarded mounting.
-- `content/seo/`: discovery templates emitted during build.
-- `public/`: local fonts with licenses, responsive project previews, and brand assets.
-- `scripts/*.test.js`: behavior, metadata, and preview-server tests.
-- `scripts/verify-audit.js`: validates the generated production files and asset paths.
-
-Browser verification covers the navigation, portfolio filters and dialog, calculator handoff, inquiry draft, console errors, and responsive widths from 320 to 1920px. Node tests do not replace those browser checks.
-
-Optional browser diagnostic scripts use installed Chrome; override `CHROME_PATH`, `PREVIEW_URL`, `PREVIEW_PORT`, or `SCREENSHOT_DIR` as appropriate. They are development tools and do not run in the deployment gate. Screenshot output defaults to `docs/verification`.
-
-Regenerate responsive images with `python scripts/optimize-previews.py` after installing Pillow. Original project images are retained. `scripts/generate-brand-assets.mjs` recreates the existing SVG/PNG brand exports; it is not part of normal builds.
-
-The inquiry form prepares a WhatsApp draft. It does not submit to a backend; the visitor reviews and sends the message in WhatsApp.
-
-The October 2026 refinement preserves the original visual identity while simplifying the hero, portfolio, and buying flow. See [the design review](docs/design-review-2026-10-06.md) and [the refinement report](docs/refinement-report-2026-10-10.md) for findings and verification.
+Regenerate PNG/SVG mark exports and the social card with `node scripts/generate-brand-assets.mjs`. The six original interface previews are in `public/showcase/`. Run `python scripts/optimize-previews.py` with Pillow to regenerate their smaller sizes.

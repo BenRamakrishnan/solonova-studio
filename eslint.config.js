@@ -13,7 +13,7 @@ export default [
     languageOptions: { globals: globals.node }
   },
   {
-    files: ['scripts/test_responsive_master.mjs', 'scripts/verify-images.mjs', 'scripts/verify-mobile-fix.mjs'],
+    files: ['scripts/test_responsive_master.mjs', 'scripts/verify-images.mjs'],
     languageOptions: { globals: globals.browser }
   },
   {

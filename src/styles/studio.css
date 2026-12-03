@@ -1,0 +1,70 @@
+.studio { background: var(--lilac); }
+.studio-layout, .estimate-layout, .contact-layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); gap: clamp(2.4rem, 9vw, 10rem); }
+.studio-intro h2, .contact-copy h2 { font-size: clamp(3.5rem, 7.8vw, 8.5rem); line-height: .91; }
+.studio-intro > p, .contact-copy > p { max-width: 34ch; font-size: clamp(1.05rem, 1.6vw, 1.45rem); line-height: 1.45; margin-top: 1.65rem; }
+.studio-intro .text-link { margin-top: .8rem; }
+.studio-process > h3 { font-size: 1.4rem; margin-bottom: 1.3rem; }
+.steps { list-style: none; padding: 0; }
+.steps li, .terms { border-top: 1px solid color-mix(in srgb, var(--plum) 38%, transparent); }
+.studio-process summary { display: flex; align-items: baseline; gap: 1.2rem; padding: 1.05rem 0; min-height: 56px; cursor: pointer; list-style: none; font: 600 clamp(1.18rem,2.15vw,2.15rem)/1.16 var(--heading); letter-spacing: -.025em; }
+.studio-process summary::-webkit-details-marker { display: none; }
+.step-number { font: 500 .82rem/1 var(--body); font-variant-numeric: tabular-nums; }
+.disclose { position: relative; display: inline-flex; align-self: center; width: 1rem; height: 1rem; flex: none; margin-left: auto; }
+.disclose::before, .disclose::after { content: ''; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: currentColor; }
+.disclose::after { transform: rotate(90deg); }
+details[open] > summary .disclose::after { transform: none; }
+.steps p { margin: -.1rem 1.75rem 1.4rem 2.3rem; max-width: 51ch; }
+.terms { border-bottom: 1px solid color-mix(in srgb, var(--plum) 38%, transparent); }
+.terms summary { font: 600 1rem/1.3 var(--body); letter-spacing: 0; }
+.terms p { max-width: 55ch; padding-bottom: 1rem; }
+.estimate-layout { margin-top: clamp(2.25rem, 4.4vw, 5rem); align-items: start; }
+.estimate-field { margin-bottom: 1.8rem; }
+.estimate-field > label, .range-label label, .extras legend { display: block; margin-bottom: .5rem; font-weight: 650; }
+.estimate-field select, .field select, .field input, .field textarea { width: 100%; border: 1px solid var(--rule); border-radius: .2rem; padding: .72rem .8rem; color: var(--plum); background: var(--white); font-size: 1rem; }
+.estimate-field select, .field select, .field input { min-height: 47px; }
+.estimate-field small, #priority-note { display: block; margin-top: .48rem; font-size: .87rem; color: var(--muted); }
+.range-label { display: flex; align-items: baseline; justify-content: space-between; }
+.range-label output { font: 650 1.35rem var(--heading); }
+#calc-pages { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--signal); }
+.extra { display: grid; grid-template-columns: 1.12rem minmax(0,1fr) auto; align-items: baseline; gap: .72rem; min-height: 48px; padding-block: .7rem; border-top: 1px solid var(--rule); cursor: pointer; }
+.extra:last-of-type { border-bottom: 1px solid var(--rule); }
+.extra input { width: 1.08rem; height: 1.08rem; align-self: start; margin: .19rem 0 0; accent-color: var(--plum); }
+.extra:has(:disabled) { color: var(--muted); cursor: default; }
+.extra .extra-price, .extra small { color: var(--muted); font-size: .85rem; }
+.estimate-receipt { --focus: var(--flare); padding: clamp(1.4rem, 3.3vw, 3.4rem); color: var(--paper); background: var(--plum); }
+.receipt-top, .receipt-details > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.1rem; }
+.receipt-top h3 { font: 600 1rem var(--body); letter-spacing: 0; }
+.receipt-top > span { font-size: .8rem; }
+.fee { display: flex; align-items: baseline; gap: .065em; margin: 1.1rem 0 1.75rem; color: var(--lavender); font: 700 clamp(2.7rem, 5.45vw, 5.8rem)/1 var(--heading); letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.currency-symbol { font-size: .62em; }
+.receipt-details > div { padding: .75rem 0; border-top: 1px solid var(--dark-rule); line-height: 1.4; font-size: .94rem; }
+.receipt-details dt, .receipt-note, .receipt-top > span { color: var(--dim-light); }
+.receipt-details dd { font-weight: 550; text-align: right; }
+.receipt-note { margin: 1rem 0 1.25rem; font-size: .88rem; max-width: 44ch; }
+.estimate-receipt .text-link { display: flex; width: fit-content; margin-top: .25rem; font-size: .87rem; }
+.contact { background: var(--flare); --focus: var(--plum); }
+.contact-copy .contact-email { display: inline-flex; align-items: center; gap: .45em; margin-top: clamp(1.2rem,3vw,3rem); min-height: 44px; font: 650 clamp(1.4rem,2.6vw,2.65rem)/1.15 var(--heading); letter-spacing: -.035em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.direct-links { display: flex; gap: 1.25rem; }
+.direct-links .text-link { font-size: .9rem; }
+.brief-form { align-self: start; }
+.brief-form > h3 { font-size: clamp(1.65rem,2.45vw,2.5rem); }
+.brief-form > p { margin-block: .5rem 1.35rem; max-width: 34ch; }
+.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.2rem; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: .92rem; font-weight: 650; margin-bottom: .38rem; }
+.field label span { font-size: .8rem; font-weight: 400; }
+.field select, .field input, .field textarea { background: color-mix(in srgb,var(--paper) 26%,var(--flare)); border-color: color-mix(in srgb,var(--plum) 55%,var(--flare)); }
+.field select option { background: var(--paper); color: var(--plum); }
+.field textarea { display: block; resize: vertical; min-height: 6rem; }
+.field-error { display: block; font-weight: 650; font-size: .85rem; margin-top: .3rem; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { outline: 2px solid var(--plum); }
+.form-feedback { margin-top: 1rem; border-top: 1px solid var(--plum); padding-top: .8rem; }
+@media (max-width: 800px) {
+  .studio-layout, .contact-layout, .estimate-layout { grid-template-columns: minmax(0,1fr); gap: 2.5rem; }
+  .studio-intro > p, .contact-copy > p { max-width: 44ch; }
+  .estimate-receipt { max-width: 42rem; width: 100%; }
+}
+@media (max-width: 450px) {
+  .field-pair { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .steps p { margin-inline: 0; }
+}

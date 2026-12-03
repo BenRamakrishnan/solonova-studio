@@ -1,27 +1,20 @@
-# SOLONOVA architecture
+# Site architecture
 
-Current implementation, verified 2026-10-10.
+Vite builds one homepage and six static study documents. The site publishes under GitHub Pages project paths and custom domains. Native links, study content, the studio process, and direct contact details are available in the first HTML response.
 
-The website is a single landing page using vanilla JavaScript modules and Vite. It mounts navigation, hero, service targets, concept portfolio, process, comparison, INR estimator, contact, and footer into semantic slots in index.html. There is no live pitch drawer, central observable store, or inquiry backend.
+| Location | Responsibility |
+| --- | --- |
+| `config/pages.js`, `index.html`, `work/*/index.html` | Compose the shared page shell at build time and emit each study at its own URL. |
+| `src/views/` | Render the navigation, sculpture, work archive, study pages, studio, estimator, and brief. |
+| `src/data/projects.js`, `src/data/offers.js` | Define the six concepts, project paths, build prices, and extras. |
+| `src/interactions/`, `src/main.js` | Enhance the cover, filtering, mobile navigation, estimate, and draft. |
+| `src/utils/` | Calculate scope, format the draft, escape HTML, and handle focus and contact links. |
+| `src/styles/` | Define fonts and shared tokens, followed by cover, archive, and studio layouts. |
+| `public/art/`, `public/showcase/`, `public/brand/` | Serve responsive artwork, interface previews, and mark exports. |
+| `config/site.js`, `content/seo/` | Generate canonical and social metadata, the sitemap, robots file, and public studio information. |
 
-## Structure
+The estimator recomputes price and business days in the browser. A visitor can transfer that estimate into the brief alongside their notes. The inquiry prepares an encoded WhatsApp link. Fields stay in the current page until the visitor follows the link.
 
-- src/main.js: guarded component mounting and IntersectionObserver reveals. Useful content mounts before the decorative canvas starts.
-- src/components/Background3D.js: Canvas2D rendering of a perspective triangular wave mesh, pointer deformation and click ripples. Caps pixel ratio and frame rate; pauses in hidden tabs and outside the hero, honors live reduced-motion preferences, and exposes a visitor pause control. The initializer returns cleanup, including its visibility observer.
-- Showcase.js and ProjectModal.js: category tabs with keyboard navigation and focus retention; native dialog with background isolation, Escape dismissal, focus looping, and focus restoration. Unobstructed responsive previews use their intrinsic proportions, with full-size original JPEG links inside each study.
-- ScopeCalculator.js: INR scope selection and handoff. src/utils/scope.js owns pure fee/day calculations, budget bands, and brief formatting. src/utils/contact.js owns shared contact details and encoded WhatsApp links.
-- ContactSection.js: local validation and safe draft preparation using text nodes. The visitor reviews and sends the draft in WhatsApp. Fields and manual notes are retained.
-- src/data/projects.js: six owner-confirmed concept/demo studies, with design goals and suggested stacks instead of client outcome metrics.
-- src/styles/: tokens, original component/layout styles, local font faces, motion rules, and targeted refinements. .tastemaker/style-lock.md records the preservation contract.
-- public/fonts/: self-hosted Latin variable fonts and licenses. public/showcase/: original JPEGs plus responsive 320/640/960 WebP previews; regenerate with scripts/optimize-previews.py.
-- config/site.js and content/seo/: one deployment URL drives canonical/social metadata, structured data, and generated robots.txt, sitemap.xml, and llms.txt. The default matches the live GitHub Pages project URL.
-- src/utils/html.js, mount.js, and scroll.js: safe template text, visible failures for critical sections, and accessible focus handoffs.
-- scripts/*.test.js: 15 tests covering pricing/handoff, motion lifecycle and observer/hero/context fallbacks, safe text, mounting, focus/scroll, deployment metadata, and the project-subpath preview server.
+The cover’s pointer listener schedules a maximum of one frame per input batch. It releases its transform when the pointer leaves, the tab is hidden, or motion preferences change. Lighting choices are native radio inputs with CSS treatments.
 
-## Deployment and validation
-
-npm run check runs lint, the behavioral tests, the production build, and generated asset/metadata/CSS validation. Node.js 24 is used locally and in CI. npm run preview -- --host 127.0.0.1 --port 4173 previews production output. Vite keeps the existing relative base and uses appType: 'mpa'; the site navigates through anchors and missing resources return genuine 404 responses.
-
-The GitHub Pages Actions workflow runs the complete gate before uploading and deploying dist on pushes to main. SITE_URL comes from the Pages configuration; build-revision metadata records GITHUB_SHA for live-version verification.
-
-Local production checks do not verify message delivery or real-user performance. Visual measurements are recorded in docs/improvement-report.md; the subsequent technical review is in docs/technical-report.md. Browser evidence is in docs/verification/.
+The Pages workflow uses `npm ci` and `npm run check` before uploading `dist/`. The local `npm run test:browser` suite exercises the deployed directory structure and interactions in Chrome.

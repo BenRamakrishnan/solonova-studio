@@ -1,92 +1,31 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  
-  <!-- Primary SEO Meta Tags -->
-  <title>SOLONOVA — Custom Website Design & Development Studio</title>
-  <meta name="title" content="SOLONOVA — Custom Website Design & Development Studio" />
-  <meta name="description" content="Custom websites, landing pages, e-commerce and web apps for Indian and global brands. Work directly with the founder. Explore projects and estimate your scope from ₹14,999." />
-  <meta name="keywords" content="luxury web design, vibe coding, bespoke web apps, creative developer, high conversion website, Solonova" />
-  <meta name="author" content="Solonova Studio" />
-  <meta name="theme-color" content="#FFFFFF" />
-  <meta name="build-revision" content="__BUILD_REVISION__" />
-  <link rel="canonical" href="__SITE_URL__" />
-  
-  <!-- Open Graph / Social -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="__SITE_URL__" />
-  <meta property="og:title" content="SOLONOVA — Custom Website Design & Development Studio" />
-  <meta property="og:description" content="Custom websites and web apps with direct founder access, considered design, and transparent scope estimates." />
-  <meta property="og:image" content="__SOCIAL_IMAGE_URL__" />
-  <meta property="og:image:alt" content="SOLONOVA Studio — custom digital experiences" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SOLONOVA — Custom Website Design & Development Studio" />
-  <meta name="twitter:description" content="Bespoke websites and web apps for ambitious brands. Explore work and configure your scope." />
-  <meta name="twitter:image" content="__SOCIAL_IMAGE_URL__" />
-  
-  <!-- Original font families, served locally without an external stylesheet. -->
-  <link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/playfair-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" as="image" fetchpriority="high" href="./showcase/lumina-640.webp"
-    imagesrcset="./showcase/lumina-320.webp 320w, ./showcase/lumina-640.webp 640w, ./showcase/lumina-960.webp 960w"
-    imagesizes="(max-width: 860px) 92vw, 48vw" />
-  <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"ProfessionalService","name":"SOLONOVA Studio","url":"__SITE_URL__","description":"Custom website design and web application development for Indian and global brands.","email":"ben@solonova.ai","telephone":"+918861699354","priceRange":"From INR 14,999"}
-  </script>
-
-  <!-- Stylesheet Hub -->
-  <link rel="stylesheet" href="/src/styles/main.css" />
-</head>
-<body class="bg-primary text-primary antialiased selection:bg-black selection:text-white">
-  <!-- Accessible Skip Navigation Link -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Interactive perspective wireframe; decorative and keyboard independent. -->
-  <canvas id="bg-canvas-3d" class="bg-canvas-3d" aria-hidden="true"></canvas>
-
-  <!-- Main App Shell -->
-  <div id="app" class="flex flex-col relative z-10" style="min-height: 100dvh;">
-    <!-- Floating Island Navbar Container -->
-    <header id="navbar-root" class="floating-nav-wrapper"></header>
-
-    <!-- Main Content Flow -->
-    <main id="main-content" class="flex-grow">
-      <!-- Hero Section -->
-      <section id="hero-root"></section>
-
-      <!-- Proof & Metrics Strip -->
-      <section id="metrics-root"></section>
-
-      <!-- Curated Portfolio Grid -->
-      <section id="showcase-root"></section>
-
-      <!-- The Vibe Coding Delivery Engine -->
-      <section id="process-root"></section>
-
-      <!-- Agency vs. Solonova Comparison Matrix -->
-      <section id="comparison-root"></section>
-
-      <!-- Interactive Scope & Pitch Cost Estimator -->
-      <section id="calculator-root"></section>
-
-      <!-- Direct Booking & Contact Section -->
-      <section id="contact-root"></section>
-    </main>
-
-    <!-- Footer -->
-    <footer id="footer-root"></footer>
-  </div>
-
-  <!-- Interactive Project Deep-Dive Modal -->
-  <div id="modal-root"></div>
-
-  <noscript><div style="padding: 2rem; max-width: 50rem; margin: auto;">SOLONOVA Studio creates custom websites, landing pages, shops, and web apps. Enable JavaScript to explore the portfolio and scope calculator, or contact <a href="mailto:ben@solonova.ai">ben@solonova.ai</a> to discuss your project.</div></noscript>
-
-  <!-- Application Entry Point -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>__PAGE_TITLE__</title>
+  <meta name="description" content="__PAGE_DESCRIPTION__">
+  <meta name="theme-color" content="#261c29">
+  <meta name="build-revision" content="__BUILD_REVISION__">
+  <link rel="canonical" href="__PAGE_URL__">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="__PAGE_TITLE__">
+  <meta property="og:description" content="__PAGE_DESCRIPTION__">
+  <meta property="og:url" content="__PAGE_URL__">
+  <meta property="og:image" content="__PAGE_IMAGE__">
+  <meta property="og:image:alt" content="__PAGE_IMAGE_ALT__">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="__PAGE_TITLE__">
+  <meta name="twitter:description" content="__PAGE_DESCRIPTION__">
+  <meta name="twitter:image" content="__PAGE_IMAGE__">
+  <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <!--page-schema-->
   <script type="module" src="/src/main.js"></script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!--page-content-->
 </body>
 </html>

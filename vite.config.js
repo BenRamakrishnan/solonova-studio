@@ -1,17 +1,11 @@
 import { defineConfig } from 'vite';
 import { normalizeSiteUrl, siteMetadata } from './config/site.js';
+import { entries, studioPages } from './config/pages.js';
 
 export default defineConfig({
-  plugins: [siteMetadata(normalizeSiteUrl(process.env.SITE_URL || undefined))],
+  plugins: [studioPages(), siteMetadata(normalizeSiteUrl(process.env.SITE_URL || undefined))],
   base: './',
-  // Section navigation uses anchors; missing resources should return a real 404.
   appType: 'mpa',
-  server: {
-    port: 5173,
-    open: false
-  },
-  build: {
-    outDir: 'dist',
-    sourcemap: false
-  }
+  server: { port: 5173, open: false },
+  build: { outDir: 'dist', sourcemap: false, rollupOptions: { input: entries } }
 });

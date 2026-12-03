@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createPreviewServer } from './helpers/preview-server.js';
@@ -9,6 +9,8 @@ test('project preview serves the correct MIME types and rejects paths outside it
   const root = await mkdtemp(path.join(tmpdir(), 'solonova-preview-test-'));
   await writeFile(path.join(root, 'index.html'), '<h1>Fixture</h1>');
   await writeFile(path.join(root, 'preview.webp'), 'fixture');
+  await mkdir(path.join(root, 'work', 'sample'), { recursive: true });
+  await writeFile(path.join(root, 'work', 'sample', 'index.html'), '<h1>Sample study</h1>');
   const server = createPreviewServer({ root });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(async () => {
@@ -22,6 +24,7 @@ test('project preview serves the correct MIME types and rejects paths outside it
   const homepage = await fetch(host + '/solonova-studio/');
   assert.equal(homepage.status, 200);
   assert.equal(await homepage.text(), '<h1>Fixture</h1>');
+  assert.equal(await (await fetch(host + '/solonova-studio/work/sample/')).text(), '<h1>Sample study</h1>');
   const image = await fetch(host + '/solonova-studio/preview.webp');
   assert.equal(image.headers.get('content-type'), 'image/webp');
   await image.text();

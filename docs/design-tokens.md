@@ -1,35 +1,17 @@
-# SOLONOVA design tokens
+# Solonova design tokens
 
-Current values from src/styles/tokens.css, verified 2026-10-01. Preserve the original editorial identity and section structure when refining the website.
+The shared values live in [base.css](../src/styles/base.css). Local font faces live in [fonts.css](../src/styles/fonts.css).
 
-## Color
+| Token | Hex | Application |
+| --- | --- | --- |
+| Plum | `#261c29` | Primary ink, cover, footer, and estimate |
+| Paper | `#f7f3e9` | Portfolio and estimator canvas, light actions |
+| Lavender | `#e7d9f0` | Masthead and estimate price on plum |
+| Lilac | `#d9c2e9` | Studio process and next-study panels |
+| Persimmon | `#ff7051` | Inquiry section, orbital mark, and focus on dark surfaces |
+| Signal | `#a73720` | Range control |
+| Muted ink | `#615961` | Supporting copy on paper |
+| Muted light | `#cbbfce` | Supporting copy on plum |
+| Iris / Tide | `#c59beb` / `#82cfba` | Alternate sculpture lights |
 
-| Purpose | Value |
-| --- | --- |
-| Canvas / elevated surface | #FFFFFF |
-| Secondary surface | #FAFAFB |
-| Badge surface | #F4F4F6 |
-| Ink / dark section | #09090B |
-| Body text | #52525B |
-| Muted light-surface text | #64646D |
-| Decorative gold | #C5A059 |
-| Gold text / focus | #856324 |
-| Amber text | #A65F08 |
-| Green text | #047857 |
-| Muted dark-surface text | #A1A1AA |
-
-Keep decorative gold for ornaments and lines. Use the darker text token for small gold text on white. Dark sections need their own light text colors.
-
-## Type, shape, and motion
-
-- Display: Playfair Display, including the existing italic heading treatment.
-- Body and controls: Plus Jakarta Sans.
-- Short technical labels: Space Grotesk.
-- Original fonts are self-hosted with font-display: swap.
-- Outer/inner card radii: 34px / 28px; small-screen inner radius 14px.
-- Fluid card padding: 20–32px. Maximum container 1280px; narrow container 1100px.
-- Minimum action height: 44px. Focus appears immediately with a visible dark-gold outline.
-- Timing: 150ms feedback, 220ms panels, 280ms reveals; reveals move 8px and do not hide useful content while loading.
-- Hover lifts only for interactive cards with a fine pointer. Reduced-motion preferences and the visitor pause control stop decorative animation.
-
-Full decisions and contrast ratios are in .tastemaker/style-lock.md.
+Bricolage Grotesque sets the display type. DM Sans sets the body and controls. Both variable fonts are served locally with their SIL licenses. The content frame grows to 105rem. Section spacing scales from 4.5rem to 8.5rem. Native controls get visible keyboard focus, and mobile form text is at least 16px. Motion follows direct input and honors live changes to the visitor’s reduced-motion preference.

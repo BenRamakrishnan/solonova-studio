@@ -6,7 +6,7 @@ import path from 'node:path';
 const mime = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
-  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+  '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
   '.txt': 'text/plain', '.xml': 'application/xml'
 };
 
@@ -21,7 +21,8 @@ export function createPreviewServer({ root = path.resolve('dist'), base = '/solo
       if (!pathname.startsWith(base)) {
         response.writeHead(404); response.end('Not found'); return;
       }
-      const file = path.resolve(directory, pathname.slice(base.length) || 'index.html');
+      const relative = pathname.slice(base.length);
+      const file = path.resolve(directory, pathname.endsWith('/') ? relative + 'index.html' : relative);
       if (!file.startsWith(directory + path.sep)) {
         response.writeHead(404); response.end('Not found'); return;
       }

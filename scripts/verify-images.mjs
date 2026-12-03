@@ -1,107 +1,90 @@
-import { launchBrowser } from './helpers/browser.js';
-import { createPreviewServer } from './helpers/preview-server.js';
+import assert from 'node:assert/strict';
+import { withBrowser } from './helpers/browser.js';
+import { withSitePreview } from './helpers/site-preview.js';
+import { archive, studyPath } from '../src/data/projects.js';
 
-const port = Number(process.env.PREVIEW_PORT || 4175);
-const server = createPreviewServer();
-
-server.listen(port, '127.0.0.1', async () => {
-  console.log(`Simulating GitHub Pages at http://127.0.0.1:${port}/solonova-studio/`);
-  
-  let browser;
-  try {
-    browser = await launchBrowser();
-
-    const page = await browser.newPage();
-    
-    // Listen for any 404 responses
-    const failedRequests = [];
-    page.on('response', resp => {
-      if (resp.status() >= 400) {
-        failedRequests.push(`${resp.status()} ${resp.url()}`);
+await withSitePreview(base => withBrowser(async browser => {
+  const page = await browser.newPage();
+  const failures = [];
+  page.on('pageerror', error => failures.push(error.message));
+  page.on('response', response => {
+    if (response.status() >= 400) failures.push(response.status() + ' ' + response.url());
+  });
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  async function inspectImages() {
+    await page.$$eval('img', async images => {
+      for (const image of images) {
+        image.scrollIntoView({ behavior: 'instant', block: 'center' });
+        await image.decode();
+        if (!image.naturalWidth) throw Error(image.currentSrc);
       }
     });
-
-    await page.goto(`http://127.0.0.1:${port}/solonova-studio/`, { waitUntil: 'networkidle0' });
-
-    // Scroll to showcase section to ensure lazy-loaded images are triggered
-    await page.evaluate(() => {
-      const showcase = document.getElementById('showcase-root');
-      if (showcase) showcase.scrollIntoView();
-    });
-
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    // Evaluate all images in the document
-    const imageReport = await page.evaluate(() => {
-      const imgs = Array.from(document.querySelectorAll('img'));
-      return imgs.map(img => ({
-        src: img.src,
-        alt: img.alt,
-        complete: img.complete,
-        naturalWidth: img.naturalWidth,
-        naturalHeight: img.naturalHeight,
-        visible: img.offsetWidth > 0 && img.offsetHeight > 0
-      }));
-    });
-
-    console.log('\n--- IMAGE STATUS REPORT (SHOWCASE CARDS) ---');
-    let allOk = true;
-    for (const report of imageReport) {
-      const isLoaded = report.complete && report.naturalWidth > 0;
-      console.log(`[${isLoaded ? 'OK' : 'FAILED'}] ${report.alt || 'No Alt'}`);
-      console.log(`  Source: ${report.src}`);
-      console.log(`  Dimensions: ${report.naturalWidth}x${report.naturalHeight}`);
-      if (!isLoaded) allOk = false;
-    }
-
-    // Now test opening a modal
-    console.log('\n--- TESTING MODAL IMAGE LOAD ---');
-    await page.click('.open-case-study-btn');
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    const modalImageReport = await page.evaluate(() => {
-      const modal = document.getElementById('modal-root');
-      if (!modal) return null;
-      const img = modal.querySelector('img');
-      if (!img) return null;
-      return {
-        src: img.src,
-        alt: img.alt,
-        complete: img.complete,
-        naturalWidth: img.naturalWidth,
-        naturalHeight: img.naturalHeight
-      };
-    });
-
-    if (modalImageReport) {
-      const isModalImgLoaded = modalImageReport.complete && modalImageReport.naturalWidth > 0;
-      console.log(`[${isModalImgLoaded ? 'OK' : 'FAILED'}] Modal Image: ${modalImageReport.alt}`);
-      console.log(`  Source: ${modalImageReport.src}`);
-      console.log(`  Dimensions: ${modalImageReport.naturalWidth}x${modalImageReport.naturalHeight}`);
-      if (!isModalImgLoaded) allOk = false;
-    } else {
-      console.error('[FAIL] Modal or modal image not found');
-      allOk = false;
-    }
-
-    if (failedRequests.length > 0) {
-      console.log('\n--- FAILED NETWORK REQUESTS (4xx/5xx) ---');
-      failedRequests.forEach(req => console.log('  ' + req));
-    } else {
-      console.log('\nZero 404/500 network errors detected!');
-    }
-
-    if (allOk && failedRequests.length === 0) {
-      console.log('\nSUCCESS: All images loaded perfectly on GitHub Pages subpath simulation!');
-    } else {
-      console.error('\nFAILURE: Some images failed to load!');
-      process.exitCode = 1;
-    }
-  } catch (err) {
-    console.error('Test error:', err);
-    process.exitCode = 1;
-  } finally {
-    if (browser) await browser.close();
-    server.close();
   }
-});
+  await page.goto(base.href);
+  await inspectImages();
+  await page.select('#work-filter', 'ecom');
+  assert.deepEqual(await page.$$eval('[data-study]:not([hidden])', list => list.map(el => el.dataset.study)), ['velour']);
+  await page.select('#work-filter', 'all');
+  assert.equal(await page.$$eval('[data-study]:not([hidden])', list => list.length), archive.length);
+
+  for (const [index, project] of archive.entries()) {
+    const response = await page.goto(new URL(studyPath(project), base).href);
+    assert.equal(response.status(), 200);
+    assert.equal(await page.$eval('h1', el => el.textContent), project.displayTitle);
+    assert.equal(await page.$eval('.next-study', el => el.href), new URL(studyPath(archive[(index + 1) % archive.length]), base).href);
+    await inspectImages();
+    if (project.cover) assert.ok(await page.$('.case-summary a[href="#interface"]'));
+    const original = await page.$eval('a[href$=".jpg"]', link => link.href);
+    assert.equal((await fetch(original)).status, 200);
+  }
+  await Promise.all([page.waitForNavigation(), page.click('.case-brief .action')]);
+  const value = selector => page.$eval(selector, el => el.value);
+  const price = () => page.$eval('#calc-total-price', el => el.textContent);
+  const brief = '#contact-message';
+  assert.match(await value(brief), /CarePulse/);
+  await page.click('#inquiry-form button[type="submit"]');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'contact-name');
+  assert.equal(await page.$$eval('[aria-invalid="true"]', items => items.length), 2);
+  await page.type('#contact-name', 'Preview visitor');
+  await page.type('#contact-email', 'preview@example.com');
+  await page.click(brief);
+  await page.keyboard.press('End');
+  await page.type(brief, ' Keep the existing catalog.');
+  assert.equal(await price(), '31,500');
+  await page.select('#calc-type', '54000');
+  await page.click('[data-priority]');
+  assert.equal(await price(), '61,000');
+  await page.click('#calc-lock-in-btn');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'contact-name');
+  assert.match(await value(brief), /6 business days \(priority\)/);
+  assert.match(await value(brief), /Keep the existing catalog/);
+  await page.select('#calc-type', '14999');
+  await page.focus('#calc-pages');
+  await page.keyboard.press('Home');
+  assert.equal(await page.$eval('[data-priority]', el => el.disabled), true);
+  assert.equal(await price(), '14,999');
+  await page.click('#calc-lock-in-btn');
+  const updated = await value(brief);
+  assert.equal(updated.match(/Project scope/g).length, 1);
+  assert.match(updated, /CarePulse/);
+  assert.match(updated, /Keep the existing catalog/);
+  assert.equal(await value('#contact-budget'), '15k-25k');
+  const pages = (await browser.pages()).length;
+  await page.click('#inquiry-form button[type="submit"]');
+  const draft = new URL(await page.$eval('#form-feedback a', el => el.href));
+  assert.equal(draft.hostname, 'wa.me');
+  assert.ok(draft.searchParams.get('text').includes(updated));
+  assert.equal((await browser.pages()).length, pages);
+  await page.select('#contact-timeline', 'flexible');
+  assert.equal(await page.$eval('#form-feedback', el => el.hidden), true);
+
+  await page.setJavaScriptEnabled(false);
+  await page.goto(base.href);
+  assert.equal(await page.$$eval('.work-list article a', nodes => nodes.length), 6);
+  assert.ok(await page.$('#contact a[href^="mailto:"]'));
+  assert.ok(await page.$('noscript'));
+  await Promise.all([page.waitForNavigation(), page.click('[data-study="strata"] a')]);
+  assert.equal(await page.$eval('h1', el => el.textContent), 'Strata Architects');
+  assert.deepEqual(failures, []);
+  console.log('All six studies, images, filters, estimator, editable draft and script-free navigation passed.');
+}));

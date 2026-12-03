@@ -1,0 +1,108 @@
+.cover {
+  --focus: var(--flare);
+  color: var(--paper);
+  background: var(--plum);
+  overflow: clip;
+}
+.cover-frame {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(34.5rem, calc(95svh - 4.8rem), 52rem);
+  padding-top: clamp(1.9rem, 3vw, 3.2rem);
+}
+.masthead {
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  margin-left: -.025em;
+  color: var(--lavender);
+  font-family: var(--heading);
+  font-size: min(18.5vw, 19.4rem);
+  line-height: .79;
+  font-weight: 800;
+  letter-spacing: -.075em;
+  white-space: nowrap;
+}
+.cover-intro {
+  z-index: 2;
+  width: min(39%, 31rem);
+  margin-top: clamp(2.5rem, 4.4vw, 5.65rem);
+  margin-bottom: clamp(1.75rem, 4vw, 4rem);
+}
+.cover-line { font: 600 clamp(1.8rem, 3.15vw, 3.45rem)/1.03 var(--heading); letter-spacing: -.045em; }
+.cover-description { max-width: 36ch; margin-top: 1rem; color: var(--dim-light); font-size: clamp(.96rem, 1.12vw, 1.13rem); line-height: 1.55; }
+.cover-intro .action { margin-top: 1.45rem; }
+.orbit-stage {
+  position: absolute;
+  z-index: 1;
+  width: min(42%, 68vh, 44rem);
+  right: 9.4%;
+  top: 15.5%;
+  perspective: 52rem;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.orbit-plane { transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotate(-9deg); }
+.orbit-sculpture { display: block; width: 100%; height: auto; -webkit-user-drag: none; }
+.cover-frame:has(input[value="iris"]:checked) .orbit-sculpture { filter: hue-rotate(249deg) saturate(.82); }
+.cover-frame:has(input[value="tide"]:checked) .orbit-sculpture { filter: hue-rotate(136deg) saturate(.76); }
+.cover-colophon {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding-block: .65rem;
+  min-height: 4.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--dark-rule);
+  color: var(--dim-light);
+  font-size: .88rem;
+}
+.location, .light-options, .light-choice { display: inline-flex; align-items: center; }
+.location { gap: .6rem; }
+.coordinate-rule { display: inline-block; width: 1.8rem; height: 1px; background: currentColor; }
+.lights { display: flex; align-items: center; gap: .8rem; }
+.lights legend { float: left; margin-right: .75rem; line-height: 44px; }
+.light-options { gap: .1rem; }
+.light-choice { position: relative; min-height: 44px; min-width: 32px; justify-content: center; gap: .5rem; cursor: pointer; }
+.light-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.chip { width: 14px; height: 14px; border-radius: 50%; background: var(--flare); }
+.iris .chip { background: var(--iris); }
+.tide .chip { background: var(--tide); }
+.light-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.light-choice:has(:checked) .chip { outline: 1px solid var(--paper); outline-offset: 3px; }
+.light-choice:has(:checked) .light-name { position: static; clip-path: none; width: auto; height: auto; margin-inline-end: .4rem; }
+.light-choice:has(:focus-visible) { outline: 2px solid var(--flare); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-plane { transition: transform 260ms var(--ease); }
+  .orbit-sculpture { transition: filter 260ms var(--ease); }
+}
+@media (prefers-reduced-motion: reduce) { .orbit-plane { transform: rotate(-9deg); } }
+@media (min-width: 701px) and (max-width: 950px) {
+  .cover-frame { min-height: 34rem; }
+  .orbit-stage { width: 45%; right: 6%; top: 20%; }
+  .cover-intro { width: 44%; }
+}
+@media (max-width: 700px) {
+  .cover-frame { min-height: auto; padding-top: 1.6rem; }
+  .masthead { font-size: 18.2vw; line-height: .82; }
+  .orbit-stage { order: 1; position: relative; top: auto; right: auto; width: min(70vw, 36svh, 21rem); margin: -.2rem 4% .4rem auto; }
+  .cover-intro { order: 2; width: 100%; margin: .4rem 0 1.75rem; }
+  .cover-line { font-size: clamp(1.92rem, 6.7vw, 2.65rem); }
+  .cover-description { max-width: 40ch; margin-top: .6rem; }
+  .cover-intro .action { margin-top: 1.1rem; }
+  .cover-colophon { order: 3; min-height: 3.6rem; padding-block: .25rem; font-size: .78rem; }
+  .lights { gap: .18rem; }
+  .lights legend { margin-right: .25rem; }
+  .light-choice { min-width: 27px; }
+  .coordinate-rule { width: .9rem; }
+}
+@media (max-width: 360px) {
+  .cover-line br { display: none; }
+  .cover-line { text-wrap: balance; }
+  .location { gap: .35rem; }
+  .light-choice:has(:checked) .light-name { margin-inline-end: .15rem; }
+}
