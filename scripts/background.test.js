@@ -9,10 +9,10 @@ test('wireframe follows pointer, pauses outside the hero, and respects motion pr
   const reduced = new EventTarget();
   reduced.matches = false;
   const frames = new Map();
-  let serial = 0, strokes = 0, vertices = [];
+  let serial = 0, strokes = 0, arcs = 0, vertices = [];
   const context = {
     clearRect() { vertices = []; }, setTransform() {}, beginPath() {},
-    moveTo(x, y) { vertices.push([x, y]); }, lineTo() {}, stroke() { strokes++; }
+    moveTo(x, y) { vertices.push([x, y]); }, lineTo() {}, arc() { arcs++; }, stroke() { strokes++; }
   };
   const canvas = { getContext: () => context };
   const hero = {};
@@ -61,6 +61,7 @@ test('wireframe follows pointer, pauses outside the hero, and respects motion pr
     frames.delete(rippleId);
     rippleFrame(performance.now() + 90);
     assert.ok(nearby.some(({ index }) => Math.abs(vertices[index][1] - beforeRipple[index][1]) > 8), 'click produces a visible localized ripple');
+    assert.ok(arcs > 0, 'click draws the visible accent ring');
     observerCallback([{ target: hero, isIntersecting: false }]);
     assert.equal(frames.size, 0, 'offscreen hero stops continuous rendering');
     assert.equal(button.textContent, 'Pause motion', 'visibility does not change the visitor motion preference');
