@@ -23,10 +23,10 @@ function destinations(base) {
 }
 export function navigation(base, page) {
   const links = destinations(base);
-  const thumbs = archive
+  const thumbs = [...archive, ...archive, ...archive]
     .map(
-      (p, i) =>
-        `<img src="${base || './'}showcase/${p.slug}-320.webp" style="--i:${i}" width="200" height="120" loading="lazy" alt="">`
+      p =>
+        `<img src="${base || './'}showcase/${p.slug}-motion.webp" width="220" height="124" loading="lazy" decoding="async" alt="">`
     )
     .join('');
   return `<header class="site-header" data-tone="${page === 'home' ? 'sky' : ['archive', 'study'].includes(page) ? 'dark' : 'light'}"><nav class="nav-bar" aria-label="Main navigation">
@@ -41,7 +41,7 @@ export function navigation(base, page) {
   </nav></header>
   <dialog id="site-menu" class="menu-sheet" aria-label="Studio menu"><div class="menu-top"><a class="signature" href="${base || '#top'}">Solonova Studio.</a><button class="menu-close mono" type="button" data-close>× Close</button></div>
     <div class="menu-frames" aria-hidden="true">${thumbs}</div><nav aria-label="Full navigation" class="menu-list">${links.map(([label, url, note]) => `<a href="${url}"><small class="mono">${note}</small><span>${label}</span>${arrow()}</a>`).join('')}</nav>
-    <div class="menu-foot"><a href="mailto:${studioContact.email}">${studioContact.email}</a><span>India · Worldwide</span></div></dialog>`;
+    <div class="menu-foot"><a href="mailto:${studioContact.email}">${studioContact.email}</a><label class="menu-preference"><input type="checkbox" data-motion-preference> Reduce animation</label><span>India · Worldwide</span></div></dialog>`;
 }
 export function footer(base, dark = false) {
   const links = destinations(base);

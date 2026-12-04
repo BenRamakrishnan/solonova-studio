@@ -60,7 +60,10 @@ export function initSections(base) {
     [...process.querySelectorAll('.process-notes article')].forEach((el, k) =>
       el.classList.toggle('current', k === i)
     );
-    keys.forEach((el, k) => el.setAttribute('aria-current', String(k === i)));
+    keys.forEach((el, k) => {
+      el.setAttribute('aria-current', String(k === i));
+      el.classList.toggle('stage-past', k < i);
+    });
   }
   function navigate(node, fraction, choose, index) {
     if (!pinned) {
@@ -93,14 +96,14 @@ export function initSections(base) {
     if (deck && pinned) selectService(Math.min(4, Math.floor(portion(deck) * 5)));
     if (process && pinned) {
       const t = portion(process),
-        dock = 1 - clamp((t - 0.12) / 0.17),
+        dock = 1 - clamp((t - 0.145) / 0.145),
         rig = clamp((t - 0.035) / 0.11);
       process.style.setProperty('--sentence', 1 - clamp((t - 0.04) / 0.1));
       process.style.setProperty('--rig', rig);
       process.style.setProperty('--rig-visibility', rig > 0 ? 'visible' : 'hidden');
       process.style.setProperty('--dock', dock);
       process.style.setProperty('--notes', clamp((t - 0.19) / 0.09));
-      process.style.setProperty('--progress', clamp((t - 0.25) / 0.74) * 99 + '%');
+      process.style.setProperty('--progress', clamp((t - 0.24) / 0.74) * 99 + '%');
       selectStage(Math.min(4, Math.floor(clamp((t - 0.25) / 0.74) * 5)));
       keys.forEach((key, i) => {
         if (t > 0.035 && t < 0.19) {
@@ -157,113 +160,4 @@ export function initSections(base) {
     pref.addEventListener('change', configure);
     document.addEventListener('studio-motion', configure);
   }
-  const preview = document.querySelector('.why-preview');
-  if (preview) {
-    for (const row of document.querySelectorAll('.why-list details')) {
-      row.addEventListener('pointermove', e => {
-        if (!allowed() || e.pointerType !== 'mouse') return;
-        preview.style.backgroundImage = `url("${new URL('reel/' + row.dataset.photo + '-wide.webp', base).href}")`;
-        preview.style.setProperty('--preview-x', Math.min(innerWidth - 230, e.clientX + 20) + 'px');
-        preview.style.setProperty('--preview-y', Math.max(10, e.clientY - 105) + 'px');
-        preview.classList.add('shown');
-      });
-      row.addEventListener('pointerleave', () => preview.classList.remove('shown'));
-    }
-  }
-  const dissolves = [...document.querySelectorAll('[data-dissolve],.atlas-back')];
-  const overlays = document.querySelectorAll('.gallery-interface template');
-  if (overlays.length) {
-    const hover = matchMedia('(hover: hover) and (pointer: fine)');
-    const prepare = template => {
-      if (!template.isConnected) return;
-      template.replaceWith(template.content);
-    };
-    const nearby = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting || !hover.matches) continue;
-          nearby.unobserve(entry.target);
-          const template = entry.target.querySelector('template');
-          if (template) prepare(template);
-        }
-      },
-      { rootMargin: '180px' }
-    );
-    for (const template of overlays) {
-      const picture = template.closest('.gallery-picture');
-      nearby.observe(picture);
-      picture.addEventListener(
-        'pointerenter',
-        event => {
-          if (event.pointerType === 'mouse') prepare(template);
-        },
-        { passive: true }
-      );
-    }
-  }
-  const chapters = [...document.querySelectorAll('.atlas-chapter')];
-  if (chapters.length) {
-    let scheduled = 0;
-    const drawChapters = () => {
-      scheduled = 0;
-      for (const chapter of chapters) {
-        const rect = chapter.getBoundingClientRect();
-        if (rect.top > innerHeight || rect.bottom < 0) continue;
-        const progress = clamp((innerHeight - rect.top) / (rect.height + innerHeight));
-        chapter.style.setProperty('--atlas-zoom', allowed() ? String(1.015 + 0.085 * progress) : '1');
-        chapter.querySelector('nav a[href="#' + chapter.id + '"]')?.setAttribute('aria-current', 'location');
-      }
-    };
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!scheduled) scheduled = requestAnimationFrame(drawChapters);
-      },
-      { passive: true }
-    );
-    drawChapters();
-  }
-  if (dissolves.length && allowed()) {
-    const observer = new IntersectionObserver(
-      entries => {
-        for (const entry of entries)
-          if (entry.isIntersecting) {
-            observer.unobserve(entry.target);
-            if (allowed()) dissolve(entry.target, allowed);
-          }
-      },
-      { threshold: 0.07 }
-    );
-    dissolves.forEach(n => observer.observe(n));
-  }
-}
-function dissolve(node, allowed) {
-  const c = document.createElement('canvas');
-  c.setAttribute('aria-hidden', 'true');
-  c.className = 'dissolve-layer';
-  const g = c.getContext('2d');
-  if (!g) return;
-  const width = (c.width = 140),
-    height = (c.height = Math.max(35, Math.round((140 * node.clientHeight) / Math.max(1, node.clientWidth))));
-  node.append(c);
-  g.fillStyle = '#09090b';
-  g.fillRect(0, 0, width, height);
-  const pixels = Array.from({ length: width * height }, (_, i) => i);
-  for (let i = pixels.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pixels[i], pixels[j]] = [pixels[j], pixels[i]];
-  }
-  let last = 0;
-  const start = performance.now();
-  function tick(now) {
-    const t = clamp((now - start) / 690);
-    const target = Math.floor(pixels.length * t);
-    for (; last < target; last++) {
-      const p = pixels[last];
-      g.clearRect(p % width, Math.floor(p / width), 1, 1);
-    }
-    if (t < 1 && allowed() && !document.hidden) requestAnimationFrame(tick);
-    else c.remove();
-  }
-  requestAnimationFrame(tick);
 }

@@ -114,11 +114,13 @@ await withSitePreview(base =>
     await page.bringToFront();
     await page.waitForSelector('.menu-button:not([hidden])');
     if (!(await page.$('.intro-active'))) {
-      await page.click('.reel-play');
+      await page.focus('.reel-field');
+      await page.keyboard.press('Enter');
       await page.click('[data-replay]');
     }
     await page.waitForSelector('.intro-active');
     assert.equal(await page.$('.paper-canvas'), null);
+    assert.equal(await page.$('.reel-play, .reel-pause'), null);
     const skip = await page.$('.skip-intro');
     await skip.focus();
     await page.keyboard.press('Enter');
@@ -130,12 +132,17 @@ await withSitePreview(base =>
       {},
       initial
     );
-    await page.click('.reel-pause');
+    await page.click('.menu-button');
+    await page.click('[data-motion-preference]');
+    await page.keyboard.press('Escape');
     const stopped = await firstPose();
     await new Promise(resolve => setTimeout(resolve, 160));
     assert.equal(await firstPose(), stopped);
-    await page.click('.reel-pause');
-    await page.click('.reel-play');
+    await page.click('.menu-button');
+    await page.click('[data-motion-preference]');
+    await page.keyboard.press('Escape');
+    await page.focus('.reel-field');
+    await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.querySelector('.film-viewer video').readyState >= 2);
     assert.ok(
       await page.$eval(
@@ -145,7 +152,8 @@ await withSitePreview(base =>
     );
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.querySelector('.film-viewer video').paused);
-    await page.click('.reel-play');
+    await page.focus('.reel-field');
+    await page.keyboard.press('Enter');
     await page.click('[data-replay]');
     assert.ok(await page.$('.intro-active'));
     await page.click('.skip-intro');
@@ -180,6 +188,14 @@ await withSitePreview(base =>
         );
       }
     }
+    await reduce('no-preference');
+    await page.goto(new URL('services/#websites', base).href);
+    await page.waitForFunction(() => {
+      const scene = document.querySelector('.chapter-on .atlas-scene');
+      if (!scene) return false;
+      const bounds = scene.getBoundingClientRect();
+      return bounds.width === innerWidth && Math.abs(bounds.top) < 2;
+    });
     assert.deepEqual(errors, []);
     console.log(
       `${viewports.length} layouts, three page types, menu focus, playing and pausing the film, pinned sequences and reduced motion passed.`

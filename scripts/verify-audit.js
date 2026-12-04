@@ -72,8 +72,9 @@ for (const {path: route, type, project} of routes) {
     for (const entry of match[1].split(',')) verifyResource(entry.trim().split(/\s+/)[0], url);
   }
 }
-for (const clip of ['studio-film','design-loop','material-loop']) {
-  const resource = new URL('reel/' + clip + '.mp4', site);
+const films = ['reel/studio-film.mp4','reel/portrait-wall.mp4',...archive.map(p=>'showcase/'+p.slug+'-film.mp4')];
+for (const clip of films) {
+  const resource = new URL(clip, site);
   verifyResource(resource, site);
   assert.equal(readFileSync(localPath(resource)).subarray(4,8).toString(), 'ftyp');
 }

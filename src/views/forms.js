@@ -48,7 +48,7 @@ function estimator() {
 
 export function contact() {
   return `<section class="contact-area" id="contact" data-header="light"><div class="contact-rails" aria-hidden="true">${ticker(false, true)}${ticker(true, true)}</div><div class="frame">
-    <small class="mono">(06) Let’s talk</small><h2 class="statement">What are you<br><em>building next?</em></h2>
+    <small class="mono">(06) Let’s talk</small><h2 class="statement contact-question"><span><b>What are you</b></span> <span><em>building next?</em></span></h2>
     <div class="contact-lead"><div><p>Tell me what you’re making. We’ll find the right shape for its home on the web.</p><a class="contact-email" href="mailto:${studioContact.email}">${studioContact.email}</a></div>
     <a href="#inquiry" class="talk-orb mono">Start a brief ${arrow()}</a></div>
     <div class="booking-tools"><details id="calculator"><summary>Estimate your project <span class="plus" aria-hidden="true"></span></summary>${estimator()}</details>

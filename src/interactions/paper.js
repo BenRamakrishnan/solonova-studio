@@ -10,11 +10,11 @@ const palettes = [
 const texturesByGroup = [
   [],
   [
-    'showcase/strata-320.webp',
-    'showcase/velour-320.webp',
-    'showcase/lumina-320.webp',
-    'showcase/apex-320.webp',
-    'showcase/kroma-320.webp'
+    'showcase/strata-motion.webp',
+    'showcase/velour-motion.webp',
+    'showcase/lumina-motion.webp',
+    'showcase/apex-motion.webp',
+    'showcase/kroma-motion.webp'
   ],
   [
     'reel/silver-small.webp',
@@ -136,6 +136,7 @@ export function paperStage(node, motionAllowed, base) {
     width = 1,
     height = 1;
   const photos = new Map();
+  let previousTextures = [];
   function loadPhotos() {
     for (const file of texturesByGroup[group]) {
       if (photos.has(file)) continue;
@@ -143,7 +144,8 @@ export function paperStage(node, motionAllowed, base) {
       photos.set(file, null);
       img.onload = () => {
         photos.set(file, img);
-        if (texturesByGroup[group].includes(file)) choose(group, false);
+        const index = texturesByGroup[group].indexOf(file);
+        if (index >= 0 && textures.length) textures[index] = poster(services[group], index, group, img);
       };
       img.src = new URL(file, base).href;
     }
@@ -153,7 +155,7 @@ export function paperStage(node, motionAllowed, base) {
       pageWidth = Math.min(mobile ? width * 0.26 : width * 0.17, 270, height * 0.64);
     const pageHeight = pageWidth * 1.38,
       stride = mobile ? Math.min(pageWidth, (width - pageWidth) / 4) : pageWidth + width * 0.027;
-    const transition = Math.min(1, Math.max(0, (time - start) / 600));
+    const transition = Math.min(1, Math.max(0, (time - start) / 710));
     g.clearRect(0, 0, width, height);
     for (const i of mobile ? [1, 3, 0, 4, 2] : [0, 1, 2, 3, 4]) {
       const phase = time * 0.00085 + i * 1.7;
@@ -163,12 +165,14 @@ export function paperStage(node, motionAllowed, base) {
           (mobile && i % 2 ? pageHeight * 0.1 : 0) +
           Math.sin(phase) * pageHeight * 0.035;
       const theta = (i % 2 === 0 ? -0.085 : 0.075) + Math.sin(phase) * 0.028;
-      const bend = pageWidth * 0.05 * Math.sin(phase + 0.37);
+      const bend = pageWidth * 0.063 * Math.sin(phase + 0.37);
       const turn = Math.min(1, Math.max(0, transition * 1.4 - i * 0.075));
-      const face = Math.max(0.045, Math.abs(Math.cos(((1 - turn) * Math.PI) / 2)));
+      const face = Math.max(0.027, Math.abs(Math.cos(turn * Math.PI)));
+      const texture = turn < 0.5 && previousTextures[i] ? previousTextures[i] : textures[i];
+      const curl = Math.sin(turn * Math.PI);
       g.save();
-      g.translate(cx, cy);
-      g.rotate(theta);
+      g.translate(cx, cy - curl * pageHeight * 0.09);
+      g.rotate(theta + curl * 0.09 * (i % 2 ? 1 : -1));
       g.scale(face, 1);
       const strips = 26,
         step = pageWidth / strips;
@@ -179,7 +183,11 @@ export function paperStage(node, motionAllowed, base) {
         const skew = (offset(next) - offset(k)) / step;
         g.save();
         g.transform(1, skew, 0, 1, -pageWidth / 2 + j * step, -pageHeight / 2 + offset(k));
-        g.drawImage(textures[i], k * 268, 0, 268 / strips + 0.25, 370, 0, 0, step + 0.65, pageHeight);
+        g.drawImage(texture, k * 268, 0, 268 / strips + 0.25, 370, 0, 0, step + 0.65, pageHeight);
+        if (curl > 0.02) {
+          g.fillStyle = `rgba(31,16,46,${curl * (0.12 + 0.18 * k)})`;
+          g.fillRect(0, 0, step + 0.65, pageHeight);
+        }
         g.restore();
       }
       g.restore();
@@ -211,9 +219,10 @@ export function paperStage(node, motionAllowed, base) {
     }
   }
   function choose(value, animate = true) {
+    previousTextures = animate ? textures : [];
     group = value;
     textures = [];
-    start = performance.now() - (animate ? 0 : 650);
+    start = performance.now() - (animate ? 0 : 750);
     sync();
   }
   new ResizeObserver(() => {

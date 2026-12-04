@@ -365,26 +365,15 @@ dialog::backdrop {
 }
 .menu-frames img {
   position: absolute;
-  width: clamp(6rem, 14vw, 16rem);
-  top: calc(15% + var(--i) * 7%);
-  left: calc(90% - var(--i) * 9%);
-  opacity: 0.42;
-  transform: rotate(calc(var(--i) * -5deg - 7deg));
-  border-radius: 0.25rem;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-paused) .menu-sheet[open] .menu-frames img {
-    animation: menu-drift 6s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i) * -0.8s);
-  }
-  @keyframes menu-drift {
-    from {
-      translate: 0 -0.4rem;
-    }
-    to {
-      translate: 0.7rem 0.8rem;
-    }
-  }
+  top: 0;
+  left: 0;
+  width: clamp(7rem, 17vw, 19rem);
+  height: auto;
+  aspect-ratio: 1.78;
+  object-fit: cover;
+  border-radius: 0.33rem;
+  transform-origin: center;
+  opacity: 0;
 }
 .menu-foot {
   font-size: 0.82rem;
@@ -512,8 +501,7 @@ dialog::backdrop {
     font-size: 0.58rem;
   }
   .menu-frames img {
-    width: 6.8rem;
-    top: calc(5% + var(--i) * 3%);
+    width: 7.7rem;
   }
   .footer-cols {
     grid-template-columns: 1fr 1fr;
@@ -560,5 +548,72 @@ dialog::backdrop {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+.menu-list {
+  width: calc(100% - 2 * var(--edge));
+  max-width: 100rem;
+}
+.menu-list a {
+  position: relative;
+  min-height: clamp(4.45rem, 14.4svh, 9.4rem);
+  grid-template-columns: minmax(7rem, 15%) 1fr auto;
+  color: #a9a6ba;
+  transition: color 0.19s var(--ease);
+}
+.menu-list a:last-child {
+  border-bottom: 1px solid #ffffff26;
+}
+.menu-list .menu-active,
+.menu-list a:focus-visible {
+  color: white;
+}
+.menu-list a .arrow {
+  transform: translate(-0.35rem, -0.35rem) rotate(90deg);
+  transition:
+    transform 0.25s var(--ease),
+    opacity 0.18s;
+}
+.menu-list a.menu-active .arrow,
+.menu-list a:focus-visible .arrow {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+.menu-foot {
+  position: relative;
+  z-index: 1;
+}
+.menu-preference {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  font: 500 0.69rem var(--mono);
+  cursor: pointer;
+}
+.menu-preference input {
+  accent-color: var(--flare);
+  width: 1rem;
+  height: 1rem;
+}
+@media (max-width: 760px) {
+  .menu-list {
+    margin-block: auto 1.2rem;
+  }
+  .menu-list a {
+    min-height: 0;
+    grid-template-columns: 1fr auto;
+  }
+  .menu-foot {
+    flex-wrap: wrap;
+    gap: 0.2rem 0.9rem;
+  }
+  .menu-foot > span {
+    display: none;
+  }
+}
+@media (max-height: 600px) {
+  .menu-list a {
+    min-height: 0;
   }
 }

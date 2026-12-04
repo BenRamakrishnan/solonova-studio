@@ -1,4 +1,6 @@
-export function initArchive() {
+import { projectFilm } from './project-film.js';
+import { motionAllowed } from './motion.js';
+export function initArchive(base) {
   const root = document.querySelector('.archive-screen');
   if (!root) return;
   const entries = [...root.querySelectorAll('[data-entry]')],
@@ -14,6 +16,7 @@ export function initArchive() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia('(min-width: 761px)');
   const copies = [];
+  const presentation = projectFilm(base);
   let active = entries[0];
   let highlighted = null;
   function highlight(occurrence) {
@@ -29,6 +32,7 @@ export function initArchive() {
       el.hidden = el.dataset.preview !== entry.dataset.entry;
     });
     opener.href = entry.href;
+    if (!viewer.open) presentation.show(previewBox, entry.dataset.entry);
   }
   function fill() {
     const i = entries.indexOf(active);
@@ -49,7 +53,8 @@ export function initArchive() {
     select(entry);
     fill();
     if (entering) viewer.showModal();
-    if (entering && !reduced.matches) {
+    presentation.show(viewer.querySelector('.viewer-image'), entry.dataset.entry);
+    if (entering && motionAllowed()) {
       const from = previewBox.getBoundingClientRect(),
         to = viewer.querySelector('.viewer-image').getBoundingClientRect();
       if (from.width && to.width)
@@ -98,7 +103,7 @@ export function initArchive() {
     list.classList.remove('looping');
     list.scrollTop = 0;
     const options = entries.filter(el => !el.hidden);
-    if (!wide.matches || reduced.matches || options.length < 3) {
+    if (!wide.matches || !motionAllowed() || options.length < 3) {
       select(active);
       return;
     }
@@ -153,6 +158,7 @@ export function initArchive() {
   );
   wide.addEventListener('change', updateRail);
   reduced.addEventListener('change', updateRail);
+  document.addEventListener('studio-motion', updateRail);
   updateRail();
   for (const b of filters)
     b.addEventListener('click', () => {
@@ -183,6 +189,7 @@ export function initArchive() {
     url.searchParams.delete('p');
     history.replaceState(null, '', url);
     active.focus({ preventScroll: true });
+    presentation.show(previewBox, active.dataset.entry);
     document.dispatchEvent(new Event('studio-dialog'));
   });
   const selected = new URLSearchParams(location.search).get('p');

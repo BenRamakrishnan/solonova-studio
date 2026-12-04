@@ -31,13 +31,13 @@ export function approach() {
   const icons = processSteps
     .map(
       ([label], i) =>
-        `<button type="button" class="stage-key k${i}" data-stage="${i}" aria-label="Stage ${i + 1}, ${label}">${glyph(i)}</button>`
+        `<button type="button" class="stage-key k${i}" data-stage="${i}" aria-label="Stage ${i + 1}, ${label}"><span class="stage-face">${glyph(i)}</span><span class="stage-label"><i>0${i + 1}</i> ${label}</span></button>`
     )
     .join('');
   return `<section id="process" class="scroll-sequence process-sequence" data-sequence="process" data-header="light" aria-labelledby="process-heading"><div class="sequence-stage">
     <div class="process-head"><small class="mono">(04) How I work</small><h2 id="process-heading">Five stages, <em>one</em> rhythm.</h2></div>
     <p class="process-sentence">We <span>${glyph(0)}</span> discover what matters, <span>${glyph(1)}</span> define the direction, <span>${glyph(2)}</span> create the site, <span>${glyph(3)}</span> bring it to the world and <span>${glyph(4)}</span> refine it together.</p>
-    <div class="timeline-rig"><header class="mono"><span>solonova / process.timeline</span><span>05 stages</span></header><div class="stage-keys">${icons}</div><div class="time-track"><i></i></div></div>
+    <div class="timeline-rig"><header class="mono"><span><i class="window-dots" aria-hidden="true"></i>solonova / process.timeline</span><span>05 stages</span></header><div class="stage-keys">${icons}</div><div class="time-track"><i></i></div></div>
     <div class="process-notes">${processSteps.map(([label, body, items], i) => `<article><small class="mono">Stage 0${i + 1} / 05</small><h3>${label}</h3><p>${body}</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
     </div></section>`;
 }
@@ -76,17 +76,36 @@ export function whyStudio() {
 }
 export function servicesPage() {
   const names = services.map(s => `<a href="#${s.id}">${s.label}</a>`).join('');
-  return `<div class="services-atlas"><section class="atlas-opening frame" data-header="light"><h1 class="sr-only">Solonova studio services</h1><nav class="atlas-index" aria-label="Service chapters">${names}</nav>
+  const chapters = services
+    .map((s, i) => {
+      const choices = services
+        .map(
+          (item, k) => `<div class="atlas-choice${k === i ? ' chapter-active' : ''}">
+      <a href="#${item.id}"${k === i ? ' aria-current="location"' : ''}>${item.label}</a>
+      ${
+        k === i
+          ? `<div class="atlas-detail"><h2 class="sr-only">${s.title}</h2>
+        <ul>${s.items.map(x => `<li>${x}</li>`).join('')}</ul><a class="chapter-contact" href="../#contact">Start a project ${arrow()}</a></div>`
+          : ''
+      }
+    </div>`
+        )
+        .join('');
+      const words = s.line.split(' '),
+        cut = Math.ceil(words.length * 0.46);
+      const ending = [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
+      return `<section class="atlas-chapter" id="${s.id}" aria-label="${s.title}" data-header="dark"><div class="atlas-scene">
+      <div class="atlas-back"><img src="/reel/${s.image}-wide.webp" alt="" width="720" height="620" loading="lazy" decoding="async"></div>
+      <div class="atlas-overlay"><nav aria-label="Service chapters from ${s.label}">${choices}</nav>
+      <p class="atlas-quote"><span>${ending[0]} </span><span>${ending[1]}</span></p></div>
+    </div></section>`;
+    })
+    .join('');
+  return `<div class="services-atlas"><section class="atlas-opening frame" data-header="light"><h1 class="sr-only">Solonova studio services</h1>
+    <nav class="atlas-index" aria-label="Service chapters">${names}</nav>
     <div class="atlas-intro"><div><small class="mono">Main areas</small>${services.map(s => `<a href="#${s.id}">${s.title}</a>`).join('')}</div><img src="/reel/camera-wide.webp" width="720" height="620" alt="Detail of a cinema camera in the studio"><p>Design and development in one independent studio. From your visual direction to the last launch check, you work with the same person.</p></div></section>
-    ${services.map((s, i) => `
-      <section class="atlas-chapter" id="${s.id}" data-header="dark">
-        <div class="atlas-back"><img src="/reel/${s.image}-wide.webp" width="720" height="620" alt="" loading="lazy"></div>
-        <div class="atlas-overlay">
-          <nav aria-label="Service chapters from ${s.label}">${names}</nav>
-          <div class="atlas-detail"><small class="mono">0${i + 1} / 05</small><h2>${s.title}</h2>
-            <ul>${s.items.map(x => `<li>${x}</li>`).join('')}</ul>
-            <a class="action outline" href="../#contact">Start a project ${arrow()}</a>
-          </div><p>${s.line}</p>
-        </div>
-      </section>`).join('')}</div>`;
+    <div class="atlas-run">${chapters}</div>
+    <nav class="service-orbits" aria-label="Explore the five disciplines" data-header="dark"><div class="orbit-figure">
+      ${services.map((item, i) => `<div class="service-orbit orbit-${i}"><a href="#${item.id}"><small class="mono">0${i + 1} / 05</small><span>${item.label}</span></a></div>`).join('')}
+    </div></nav></div>`;
 }

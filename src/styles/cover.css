@@ -85,18 +85,17 @@
     opacity: 1;
   }
 }
-.film-card video {
+.film-card canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0;
+  pointer-events: none;
 }
-.film-card video.ready {
-  opacity: 1;
+.motion-paused .film-card canvas {
+  display: none;
 }
-.film-card span {
+.film-card .shot-label {
   pointer-events: none;
 }
 .reel-field {
@@ -105,7 +104,7 @@
 .reel-field:active {
   cursor: grabbing;
 }
-.film-card span {
+.film-card .shot-label {
   position: absolute;
   z-index: 1;
   top: 5%;
@@ -118,7 +117,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.film-card span::before {
+.film-card .shot-label::before {
   content: '';
   display: inline-block;
   width: 0.45em;
@@ -164,9 +163,7 @@
 .intro-active .reel-intro {
   display: block;
 }
-.intro-active .reel-bottom,
-.intro-active .reel-pause,
-.intro-active .reel-play {
+.intro-active .reel-bottom {
   visibility: hidden;
 }
 .reel-cover.intro-active {
@@ -213,9 +210,7 @@
   font-style: normal;
   margin-left: 0.4rem;
 }
-.skip-intro,
-.reel-pause,
-.reel-play {
+.skip-intro {
   min-height: 40px;
   border: 1px solid currentColor;
   border-radius: 2rem;
@@ -229,22 +224,6 @@
   z-index: 4;
   color: var(--ink);
   background: #f1edff;
-}
-.reel-pause,
-.reel-play {
-  position: absolute;
-  top: 4.1rem;
-  z-index: 2;
-  color: white;
-  background: #242039b3;
-  border-color: #ffffff70;
-  min-height: 34px;
-}
-.reel-pause {
-  right: var(--edge);
-}
-.reel-play {
-  right: calc(var(--edge) + 7.3rem);
 }
 body:has(.intro-active) .site-header {
   visibility: hidden;
@@ -312,15 +291,6 @@ body:has(.intro-active) .site-header {
     --card: clamp(6.8rem, 31.5vw, 9.5rem);
     top: 50%;
   }
-  .reel-play,
-  .reel-pause {
-    top: 3.7rem;
-    font-size: 0.55rem;
-    min-height: 30px;
-  }
-  .reel-play {
-    right: calc(var(--edge) + 6.75rem);
-  }
 }
 @media (max-height: 550px) and (min-width: 560px) {
   .reel-cover {
@@ -338,4 +308,111 @@ body:has(.intro-active) .site-header {
   .reel-bottom p {
     margin-top: 0.35rem;
   }
+}
+.reel-field {
+  display: block;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+}
+.reel-field:focus-visible {
+  outline: 0;
+}
+.reel-field:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 29% 1rem 29%;
+  border: 2px solid white;
+  outline: 2px solid var(--ink);
+  border-radius: 0.6rem;
+  pointer-events: none;
+}
+.sky-picture {
+  overflow: hidden;
+}
+.sky-picture img {
+  scale: 1.045;
+  transition: translate 0.45s var(--ease);
+}
+.sky-flecks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky-flecks i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(2px, 0.27vw, 6px);
+  aspect-ratio: 0.68;
+  background: #fff2dd;
+  opacity: 0;
+  border-radius: 25% 85% 10% 70%;
+  filter: blur(0.45px);
+}
+.sky-flecks i:nth-child(3n) {
+  background: #d0e3ff;
+  filter: blur(1px);
+}
+.intro-active .sky-flecks {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-awake .sky-picture img {
+    animation: sky-drift 28s ease-in-out infinite alternate;
+  }
+  .scene-awake .sky-flecks i {
+    animation: sky-fleck calc(8s + var(--i) * 0.41s) linear infinite;
+    animation-delay: calc(var(--i) * -1.86s);
+  }
+}
+@keyframes sky-drift {
+  from {
+    transform: translate3d(-0.6%, -0.4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0.6%, 0.35%, 0) scale(1.016);
+  }
+}
+@keyframes sky-fleck {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-1rem, 2.4rem, 0) rotate(-40deg);
+  }
+  25% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.1;
+  }
+  95% {
+    transform: translate3d(2.3rem, -1.7rem, 0) rotate(110deg);
+  }
+}
+.intro-meter b {
+  display: inline-flex;
+  gap: 0;
+  letter-spacing: 0;
+  vertical-align: bottom;
+}
+.digit-mask {
+  display: inline-block;
+  width: 0.57em;
+  height: 1em;
+  overflow: hidden;
+}
+.digit-reel,
+.digit-reel > span {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+  text-align: center;
+}
+.motion-paused .film-view-foot [data-replay] {
+  display: none;
 }

@@ -21,23 +21,25 @@ function interfaceArt(project, sizes, eager = false, decorative = false) {
   return `<img src="${e(previewImage(source))}" srcset="${e(previewSources(source))}" sizes="${sizes}" width="960" height="536"
     ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${decorative ? '' : e(project.displayTitle + ' website concept, interface preview')}">`;
 }
-function galleryImage(project) {
-  if (project.cover) return coverArt(project, '(max-width: 700px) 96vw, 43vw');
-  if (project.galleryAlt)
-    return `<img src="/reel/cover-${project.slug}.webp" width="510" height="1022" alt="${e(project.galleryAlt)}" loading="lazy" decoding="async">`;
-  return interfaceArt(project, '(max-width: 700px) 96vw, 43vw');
-}
 export function work() {
-  return `<section id="work" class="work-gallery" data-header="dark" aria-labelledby="work-heading"><h2 id="work-heading">Selected concept studies</h2><div class="work-list">
-    ${archive
-      .slice(0, 5)
-      .map(
-        p => `<article data-study="${p.slug}" data-title="${e(p.displayTitle)}"><a href="work/?p=${p.slug}">
-      <div class="gallery-picture" data-dissolve>${galleryImage(p)}<div class="gallery-interface"><template>${interfaceArt(p, '(max-width: 700px) 96vw, 45vw', false, true)}</template></div></div>
-      <div class="gallery-caption"><div><h3>${e(p.displayTitle)}</h3><span>Concept study</span></div><p>Website design<br>${e(p.discipline)}</p></div></a></article>`
-      )
-      .join('')}
-    </div><a class="gallery-all" href="work/">All six studies →</a></section>`;
+  const cards = archive
+    .slice(0, 5)
+    .map(
+      p => `<article data-study="${p.slug}">
+    <a href="work/?p=${p.slug}">
+      <div class="gallery-picture" data-dissolve>
+        <img class="gallery-art" src="/showcase/${p.slug}-editorial.webp" width="512" height="512" alt="${e(p.galleryAlt)}" loading="lazy" decoding="async">
+        <div class="gallery-follower" aria-hidden="true">
+          <div class="gallery-window"><template><img src="/showcase/${p.slug}-motion.webp" width="864" height="480" alt="" decoding="async"></template></div>
+          <div class="gallery-dots"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="gallery-caption"><div><h3>${e(p.displayTitle)}</h3><span>Concept study</span></div><p>Website design<br>${e(p.discipline)}</p></div>
+    </a></article>`
+    )
+    .join('');
+  return `<section id="work" class="work-gallery" data-header="dark" aria-labelledby="work-heading"><h2 id="work-heading">Selected concept studies</h2>
+    <div class="work-list">${cards}</div><a class="gallery-all" href="work/">All six studies →</a></section>`;
 }
 
 export function archivePage() {
@@ -45,7 +47,7 @@ export function archivePage() {
     <h1>Selected websites</h1><div class="archive-filters" aria-label="Filter studies" hidden>${categories.map(([value, label]) => `<button type="button" data-filter="${value}" aria-pressed="${value === 'all'}">[ ${value === 'all' ? 'All' : e(label)} ]</button>`).join('')}</div></div>
     <div class="index-grid"><div class="index-list">${archive.map((p, i) => `<a href="${p.slug}/" data-entry="${p.slug}" data-category="${p.category}" data-summary="${e(p.summary)}" aria-current="${i === 0 ? 'true' : 'false'}"><span>${e(p.displayTitle)}</span><small>( ${e(p.discipline)} )</small></a>`).join('')}</div>
     <div class="archive-preview"><div class="preview-caption"><span class="mono">Self-initiated concept</span><a class="mono" data-open-study href="${archive[0].slug}/">[ View case study ]</a></div>
-    <div class="index-images">${archive.map((p, i) => `<img src="/showcase/${p.slug}-960.webp" alt="${e(p.displayTitle)} website preview" width="960" height="536" ${i ? 'loading="lazy" hidden' : ''} data-preview="${p.slug}">`).join('')}</div></div></div>
+    <div class="index-images">${archive.map((p, i) => `<img src="/showcase/${p.slug}-motion.webp" alt="${e(p.displayTitle)} concept interface" width="864" height="480" ${i ? 'loading="lazy" hidden' : ''} data-preview="${p.slug}">`).join('')}</div></div></div>
     <p class="sr-only" role="status" id="filter-status"></p>
     <dialog class="study-viewer" aria-labelledby="viewer-title"><div class="viewer-top"><span class="mono">Solonova Studio ×</span><h2 id="viewer-title"></h2></div><div class="viewer-image"></div>
     <div class="viewer-caption" hidden><p></p></div><div class="viewer-controls mono"><button type="button" data-close>[ Close ]</button><button type="button" data-details aria-expanded="false">[ Details ]</button><a data-read>[ Read study ↗ ]</a><button type="button" data-next>[ Next project ]</button><span data-index></span></div></dialog>

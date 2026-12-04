@@ -1,26 +1,17 @@
+import { initGallery } from './interactions/gallery.js';
+import { initAtlas } from './interactions/atlas.js';
+import { initReveals } from './interactions/reveal.js';
 import { initReel } from './interactions/reel.js';
 import { initSections } from './interactions/sections.js';
 import { initArchive } from './interactions/archive.js';
 import { initEstimate } from './interactions/estimate.js';
 import { initBrief } from './interactions/brief.js';
+import { initMotionPreference } from './interactions/motion.js';
+import { initMenu } from './interactions/menu.js';
 
 const base = new URL(document.body.dataset.base || './', location.href);
-const menu = document.getElementById('site-menu');
-const toggle = document.querySelector('.menu-button');
-toggle.hidden = false;
-toggle.addEventListener('click', () => {
-  menu.showModal();
-  toggle.setAttribute('aria-expanded', 'true');
-  document.dispatchEvent(new Event('studio-dialog'));
-});
-menu.querySelector('[data-close]').addEventListener('click', () => menu.close());
-menu.addEventListener('click', e => {
-  if (e.target.closest('a')) menu.close();
-});
-menu.addEventListener('close', () => {
-  toggle.setAttribute('aria-expanded', 'false');
-  document.dispatchEvent(new Event('studio-dialog'));
-});
+initMotionPreference();
+initMenu();
 
 const header = document.querySelector('.site-header');
 let frame = 0;
@@ -56,6 +47,9 @@ revealBooking();
 initReel(document.querySelector('.reel-cover'), base);
 initBrief();
 initEstimate();
-initArchive();
+initArchive(base);
+initGallery(base);
 initSections(base);
+initAtlas();
+initReveals(base);
 requestTone();

@@ -2,6 +2,7 @@
 export const archive = [
   {
     slug: "strata",
+    galleryAlt: "Sunlit travertine courtyard with a reflecting pool and a red chair.",
     displayTitle: "Strata Architects",
     category: "web",
     discipline: "Architecture",
@@ -15,6 +16,7 @@ export const archive = [
   },
   {
     slug: "velour",
+    galleryAlt: "A sculptural silver ear cuff worn against a black silk shoulder.",
     displayTitle: "Velour Fine Jewelry",
     category: "ecom",
     discipline: "Commerce",
@@ -28,7 +30,7 @@ export const archive = [
   },
   {
     slug: "lumina",
-    galleryAlt: "Interlocking cyan glass blocks splitting a beam of blue light.",
+    galleryAlt: "Cyan optical glass splitting a thin beam of light.",
     displayTitle: "Lumina Engine",
     category: "saas",
     discipline: "Product design",
@@ -40,7 +42,7 @@ export const archive = [
   },
   {
     slug: "apex",
-    galleryAlt: "Brushed silver fins rising from stone into a pale blue sky.",
+    galleryAlt: "Silver architectural lattice and ascending metal fins.",
     displayTitle: "Apex Terminal",
     category: "saas",
     discipline: "Financial technology",
@@ -52,7 +54,7 @@ export const archive = [
   },
   {
     slug: "kroma",
-    galleryAlt: "A cinema lens reflecting violet light against an orange backdrop.",
+    galleryAlt: "A hand adjusting a cinema lens under violet light.",
     displayTitle: "Kroma Labs",
     category: "landing",
     discipline: "Product launch",
@@ -64,6 +66,7 @@ export const archive = [
   },
   {
     slug: "carepulse",
+    galleryAlt: "A clinician in teal scrubs reviewing a tablet with a patient.",
     displayTitle: "CarePulse",
     category: "web",
     discipline: "Digital health",
