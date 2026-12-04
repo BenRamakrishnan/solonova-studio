@@ -41,7 +41,7 @@ export function navigation(base, page) {
   </nav></header>
   <dialog id="site-menu" class="menu-sheet" aria-label="Studio menu"><div class="menu-top"><a class="signature" href="${base || '#top'}">Solonova Studio.</a><button class="menu-close mono" type="button" data-close>× Close</button></div>
     <div class="menu-frames" aria-hidden="true">${thumbs}</div><nav aria-label="Full navigation" class="menu-list">${links.map(([label, url, note]) => `<a href="${url}"><small class="mono">${note}</small><span>${label}</span>${arrow()}</a>`).join('')}</nav>
-    <div class="menu-foot"><a href="mailto:${studioContact.email}">${studioContact.email}</a><label class="menu-preference"><input type="checkbox" data-motion-preference> Reduce animation</label><span>India · Worldwide</span></div></dialog>`;
+    <div class="menu-foot"><a href="mailto:${studioContact.email}">${studioContact.email}</a><span>India · Worldwide</span></div></dialog>`;
 }
 export function footer(base, dark = false) {
   const links = destinations(base);

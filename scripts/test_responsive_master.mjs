@@ -133,14 +133,15 @@ await withSitePreview(base =>
       initial
     );
     await page.click('.menu-button');
-    await page.click('[data-motion-preference]');
+    assert.equal(await page.$('#site-menu input[type="checkbox"]'), null);
     await page.keyboard.press('Escape');
+    await reduce('reduce');
+    await page.waitForSelector('html.motion-paused');
     const stopped = await firstPose();
     await new Promise(resolve => setTimeout(resolve, 160));
     assert.equal(await firstPose(), stopped);
-    await page.click('.menu-button');
-    await page.click('[data-motion-preference]');
-    await page.keyboard.press('Escape');
+    await reduce('no-preference');
+    await page.waitForSelector('html:not(.motion-paused)');
     await page.focus('.reel-field');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.querySelector('.film-viewer video').readyState >= 2);

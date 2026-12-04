@@ -583,19 +583,6 @@ dialog::backdrop {
   position: relative;
   z-index: 1;
 }
-.menu-preference {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 36px;
-  font: 500 0.69rem var(--mono);
-  cursor: pointer;
-}
-.menu-preference input {
-  accent-color: var(--flare);
-  width: 1rem;
-  height: 1rem;
-}
 @media (max-width: 760px) {
   .menu-list {
     margin-block: auto 1.2rem;
