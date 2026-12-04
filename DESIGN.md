@@ -8,7 +8,7 @@ The December redesign follows the home, work and services experiences of [SoConn
 
 ## Interaction
 
-- Drag the filmstrip or move the pointer over it. Select a frame or **Play reel** to watch the silent 14-second film. The intro offers a skip control and plays once per tab. **Pause motion** also switches the service and process sequences to manual controls.
+- Drag the filmstrip or move the pointer over it. Select a frame or **Play reel** to watch the silent 14-second film. The intro runs on first entry and can be skipped or replayed from the film viewer. A slow initial connection preserves the visible hero as it loads. **Pause motion** also switches the service and process sequences to manual controls.
 - In the gallery, hovering reveals the corresponding interface. The work index provides category filters, a full-screen project viewer and a permanent page for every study.
 - Five sets of editorial posters introduce the services. The process icons move from the introductory sentence to a timeline whose stages support scrolling, touch and keyboard input.
 - The services page links directly to each photographic chapter. The booking section retains the INR estimate, editable project brief, WhatsApp draft, email and terms.

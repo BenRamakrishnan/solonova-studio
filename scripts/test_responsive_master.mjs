@@ -112,7 +112,13 @@ await withSitePreview(base =>
     await page.evaluate(() => sessionStorage.removeItem('solonova-film-entry'));
     await page.goto(base.href, { waitUntil: 'domcontentloaded' });
     await page.bringToFront();
+    await page.waitForSelector('.menu-button:not([hidden])');
+    if (!(await page.$('.intro-active'))) {
+      await page.click('.reel-play');
+      await page.click('[data-replay]');
+    }
     await page.waitForSelector('.intro-active');
+    assert.equal(await page.$('.paper-canvas'), null);
     const skip = await page.$('.skip-intro');
     await skip.focus();
     await page.keyboard.press('Enter');
@@ -139,7 +145,12 @@ await withSitePreview(base =>
     );
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.querySelector('.film-viewer video').paused);
+    await page.click('.reel-play');
+    await page.click('[data-replay]');
+    assert.ok(await page.$('.intro-active'));
+    await page.click('.skip-intro');
     await page.click('[data-service="3"]');
+    await page.waitForSelector('.paper-canvas', { visible: true });
     assert.match(await page.$eval('[data-service-title]', el => el.textContent), /Digital products/);
     await page.$eval('#process', el => {
       const r = el.getBoundingClientRect();

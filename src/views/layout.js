@@ -51,11 +51,11 @@ export function footer(base, dark = false) {
     <div><h2>Services</h2>${services.map(s => `<a href="${base}services/#${s.id}">${s.label}</a>`).join('')}</div>
     <div><h2>Portfolio</h2>${archive.map(p => `<a href="${base}${studyPath(p)}">${p.displayTitle}</a>`).join('')}</div>
     <div><h2>Contact</h2><a href="mailto:${studioContact.email}">${studioContact.email}</a><a href="${base}#calculator">Project estimate</a><a href="${base}#inquiry">Write a brief</a></div></div>
-    <img class="footer-word" src="/brand/solonova-word.svg" width="1000" height="134" alt=""><div class="footer-end mono"><span>© Solonova Studio</span><span>India · Worldwide</span><a href="#top">Back to top ↑</a></div></div></footer>`;
+    <img class="footer-word" src="/brand/solonova-word.svg" width="1000" height="134" alt="" loading="lazy" decoding="async"><div class="footer-end mono"><span>© Solonova Studio</span><span>India · Worldwide</span><a href="#top">Back to top ↑</a></div></div></footer>`;
 }
 export function ticker(reverse = false, background = false) {
   if (background)
-    return `<div class="ticker rail-graphic ${reverse ? 'reverse' : ''}" aria-hidden="true"><div>${Array.from({ length: 4 }, () => '<img src="/brand/service-ribbon.svg" width="1290" height="65" alt="">').join('')}</div></div>`;
+    return `<div class="ticker rail-graphic ${reverse ? 'reverse' : ''}" aria-hidden="true"><div>${Array.from({ length: 4 }, () => '<img src="/brand/service-ribbon.svg" width="1290" height="65" alt="" loading="lazy" decoding="async">').join('')}</div></div>`;
   const content =
     'Brand sites <i>✶</i> Commerce <i>✶</i> Web apps <i>✶</i> Art direction <i>✶</i> Development <i>✶</i> ';
   return `<div class="ticker ${reverse ? 'reverse' : ''}" aria-hidden="true"><div>${Array.from({ length: 4 }, () => `<span>${content}</span>`).join('')}</div></div>`;

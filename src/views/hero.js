@@ -24,6 +24,6 @@ export function hero() {
     <button class="reel-play mono" type="button" hidden><span aria-hidden="true">▶</span> Play reel</button>
     <dialog class="film-viewer" aria-labelledby="film-heading"><div class="film-view-head"><h2 id="film-heading">Studio reel</h2><button type="button" data-close>Close ×</button></div>
     <video controls playsinline preload="none" aria-label="Solonova studio film, a silent montage of studio artwork and website concepts"></video>
-    <p class="mono">Solonova Studio · Silent film</p></dialog>
+    <div class="film-view-foot mono"><p>Solonova Studio · Silent film</p><button type="button" data-replay>Replay opening ↺</button></div></dialog>
   </section>`;
 }

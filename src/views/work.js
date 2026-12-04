@@ -33,7 +33,7 @@ export function work() {
       .slice(0, 5)
       .map(
         p => `<article data-study="${p.slug}" data-title="${e(p.displayTitle)}"><a href="work/?p=${p.slug}">
-      <div class="gallery-picture" data-dissolve>${galleryImage(p)}<div class="gallery-interface">${interfaceArt(p, '(max-width: 700px) 96vw, 45vw', false, true)}</div></div>
+      <div class="gallery-picture" data-dissolve>${galleryImage(p)}<div class="gallery-interface"><template>${interfaceArt(p, '(max-width: 700px) 96vw, 45vw', false, true)}</template></div></div>
       <div class="gallery-caption"><div><h3>${e(p.displayTitle)}</h3><span>Concept study</span></div><p>Website design<br>${e(p.discipline)}</p></div></a></article>`
       )
       .join('')}

@@ -33,7 +33,7 @@ export function initSections(base) {
     keys = process ? [...process.querySelectorAll('[data-stage]')] : [];
   const tokens = process ? [...process.querySelectorAll('.process-sentence span')] : [];
   const posters = deck ? [...deck.querySelectorAll('.paper')] : [];
-  const renderPaper = deck ? paperStage(deck.querySelector('.paper-stage'), allowed, base) : null;
+  let renderPaper;
   let currentService = -1,
     currentStage = -1,
     frame = 0,
@@ -52,7 +52,7 @@ export function initSections(base) {
       p.querySelector('em').textContent = s.label;
     });
     deck.querySelector('.paper-stage').dataset.shape = String(i);
-    renderPaper(i);
+    renderPaper?.(i);
   }
   function selectStage(i) {
     if (i === currentStage || !process) return;
@@ -138,6 +138,17 @@ export function initSections(base) {
     update();
   }
   if (deck) {
+    const stage = deck.querySelector('.paper-stage');
+    const nearPaper = new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        renderPaper = paperStage(stage, allowed, base);
+        renderPaper(Math.max(0, currentService), false);
+      },
+      { rootMargin: '220px' }
+    );
+    nearPaper.observe(stage);
     selectService(0);
     selectStage(0);
     configure();
@@ -160,6 +171,36 @@ export function initSections(base) {
     }
   }
   const dissolves = [...document.querySelectorAll('[data-dissolve],.atlas-back')];
+  const overlays = document.querySelectorAll('.gallery-interface template');
+  if (overlays.length) {
+    const hover = matchMedia('(hover: hover) and (pointer: fine)');
+    const prepare = template => {
+      if (!template.isConnected) return;
+      template.replaceWith(template.content);
+    };
+    const nearby = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || !hover.matches) continue;
+          nearby.unobserve(entry.target);
+          const template = entry.target.querySelector('template');
+          if (template) prepare(template);
+        }
+      },
+      { rootMargin: '180px' }
+    );
+    for (const template of overlays) {
+      const picture = template.closest('.gallery-picture');
+      nearby.observe(picture);
+      picture.addEventListener(
+        'pointerenter',
+        event => {
+          if (event.pointerType === 'mouse') prepare(template);
+        },
+        { passive: true }
+      );
+    }
+  }
   const chapters = [...document.querySelectorAll('.atlas-chapter')];
   if (chapters.length) {
     let scheduled = 0;

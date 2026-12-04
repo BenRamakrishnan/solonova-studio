@@ -200,18 +200,20 @@ export function paperStage(node, motionAllowed, base) {
     const enabled = motionAllowed();
     canvas.hidden = !enabled;
     for (const el of sheets) el.style.visibility = enabled ? 'hidden' : '';
-    if (enabled && textures.length) {
+    if (enabled && visible && !document.hidden) {
+      if (!textures.length)
+        textures = Array.from({ length: 5 }, (_, i) =>
+          poster(services[group], i, group, photos.get(texturesByGroup[group][i]))
+        );
+      loadPhotos();
       draw(performance.now());
-      if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     }
   }
   function choose(value, animate = true) {
     group = value;
-    textures = Array.from({ length: 5 }, (_, i) =>
-      poster(services[group], i, group, photos.get(texturesByGroup[group][i]))
-    );
+    textures = [];
     start = performance.now() - (animate ? 0 : 650);
-    if (visible && motionAllowed()) loadPhotos();
     sync();
   }
   new ResizeObserver(() => {
@@ -225,12 +227,10 @@ export function paperStage(node, motionAllowed, base) {
   }).observe(node);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible && motionAllowed()) loadPhotos();
     sync();
   }).observe(node);
   for (const event of ['visibilitychange', 'studio-motion', 'studio-dialog'])
     document.addEventListener(event, sync);
-  choose(0, false);
-  document.fonts.ready.then(() => choose(group, false));
+  if (document.fonts.status !== 'loaded') document.fonts.ready.then(() => choose(group, false));
   return choose;
 }

@@ -53,9 +53,9 @@ document.addEventListener('click', e => {
   if (section?.matches('.booking-tools details')) section.open = true;
 });
 revealBooking();
+initReel(document.querySelector('.reel-cover'), base);
 initBrief();
 initEstimate();
 initArchive();
 initSections(base);
-initReel(document.querySelector('.reel-cover'), base);
 requestTone();

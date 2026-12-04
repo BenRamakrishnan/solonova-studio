@@ -174,10 +174,10 @@
 }
 .intro-active .sky-picture,
 .intro-active .sky-shade {
-  opacity: var(--sky-opacity, 0);
+  opacity: 0;
 }
 .intro-active .reel-intro {
-  opacity: calc(1 - var(--sky-opacity, 0));
+  opacity: 1;
 }
 .intro-active .film-track {
   z-index: 1;
@@ -273,8 +273,21 @@ body:has(.intro-active) .site-header {
   width: 100%;
   object-fit: contain;
 }
-.film-viewer p {
-  justify-self: center;
+.film-view-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.film-view-foot button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-view-foot [data-replay] {
+    display: none;
+  }
 }
 @media (max-width: 760px) {
   .reel-bottom {

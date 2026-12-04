@@ -46,6 +46,8 @@ export function initReel(root, base) {
   if (!root) return;
   const cards = [...root.querySelectorAll('.film-card')];
   const meter = root.querySelector('.intro-meter b');
+  const skyLayers = [root.querySelector('.sky-picture'), root.querySelector('.sky-shade')];
+  const counterLayer = root.querySelector('.reel-intro');
   const field = root.querySelector('.reel-field');
   const cursor = root.querySelector('.reel-cursor');
   const skip = root.querySelector('.skip-intro');
@@ -60,12 +62,16 @@ export function initReel(root, base) {
   } catch {
     /* Storage is optional. */
   }
-  let intro = !visited && !preference.matches && !location.hash && !location.search;
+  // Preserve an already readable first screen if the enhancement arrives over a slow connection.
+  const firstPaint = performance.getEntriesByName('first-contentful-paint')[0];
+  const reading = firstPaint && performance.now() - firstPaint.startTime > 200;
+  let intro = !visited && !reading && !preference.matches && !location.hash && !location.search;
   let paused = preference.matches,
     inView = true,
     frame = 0,
     last = 0,
-    started = performance.now();
+    started = performance.now(),
+    dialogOpen = false;
   let width = root.clientWidth,
     height = root.clientHeight,
     phase = -0.13,
@@ -77,7 +83,7 @@ export function initReel(root, base) {
     clips = [];
   const normalSpeed = 0.000065;
   function available() {
-    return inView && !document.hidden && !document.querySelector('dialog[open]');
+    return inView && !document.hidden && !dialogOpen;
   }
   function request() {
     if (!frame && available() && (intro || !paused)) frame = requestAnimationFrame(tick);
@@ -90,6 +96,7 @@ export function initReel(root, base) {
   function finish() {
     intro = false;
     root.classList.remove('intro-active');
+    for (const layer of [...skyLayers, counterLayer]) layer.style.removeProperty('opacity');
     skip.hidden = true;
     try {
       sessionStorage.setItem('solonova-film-entry', '1');
@@ -100,8 +107,12 @@ export function initReel(root, base) {
   function paint(flight, reveal = 1) {
     for (const [i, node] of cards.entries()) {
       const pose = reelPose(i, cards.length, phase, flight, width, height, drift);
-      const shown = pose.visible && i / cards.length <= reveal;
-      node.style.visibility = shown ? 'visible' : 'hidden';
+      const shown =
+        pose.visible &&
+        i / cards.length <= reveal &&
+        Math.abs(pose.x) < width / 2 + pose.scale * pose.stretch * 135;
+      const visibility = shown ? 'visible' : 'hidden';
+      if (node.style.visibility !== visibility) node.style.visibility = visibility;
       if (!shown) continue;
       node.style.zIndex = String(Math.round(500 + pose.depth * 100));
       node.style.transform = `translate(-50%,-50%) translate3d(${pose.x.toFixed(1)}px,${pose.y.toFixed(1)}px,0) scaleX(${pose.stretch.toFixed(3)}) rotate(${pose.roll.toFixed(1)}deg) perspective(600px) rotateY(${pose.yaw.toFixed(1)}deg) scale(${pose.scale.toFixed(3)})`;
@@ -110,6 +121,10 @@ export function initReel(root, base) {
   function tick(now) {
     frame = 0;
     if (!available()) return;
+    if (last && now - last < (width <= 760 ? 32 : 20)) {
+      request();
+      return;
+    }
     const dt = Math.min(48, now - (last || now));
     last = now;
     phase = (phase + dt * (normalSpeed + speed)) % TAU;
@@ -117,8 +132,12 @@ export function initReel(root, base) {
     const elapsed = now - started;
     const flight = intro ? flightProgress(elapsed) : 1;
     if (intro) {
-      root.style.setProperty('--sky-opacity', flight.toFixed(3));
-      meter.textContent = String(Math.round(clamp(elapsed / 1920) * 100)).padStart(3, '0');
+      if (flight > 0) {
+        for (const layer of skyLayers) layer.style.opacity = flight.toFixed(3);
+        counterLayer.style.opacity = (1 - flight).toFixed(3);
+      }
+      const percent = String(Math.round(clamp(elapsed / 1920) * 100)).padStart(3, '0');
+      if (meter.textContent !== percent) meter.textContent = percent;
       if (flight >= 1) finish();
     }
     paint(flight, intro ? clamp(elapsed / 790 + 0.08) : 1);
@@ -126,6 +145,7 @@ export function initReel(root, base) {
   }
   function sync() {
     stop();
+    dialogOpen = Boolean(document.querySelector('dialog[open]'));
     if (intro && (!inView || preference.matches)) finish();
     if (!intro) paint(1);
     if (available() && !paused) for (const clip of clips) clip.play().catch(() => {});
@@ -139,19 +159,24 @@ export function initReel(root, base) {
     document.dispatchEvent(new Event('studio-motion'));
     sync();
   }
-  if (intro) {
+  function startIntro() {
+    intro = true;
+    const startTime = (started = performance.now());
+    meter.textContent = '000';
     root.classList.add('intro-active');
     skip.hidden = false;
     paint(0, 0.12);
     // Also complete an entry which opened in a background tab with throttled animation frames.
     window.setTimeout(() => {
-      if (intro) {
+      if (intro && started === startTime) {
         finish();
         paint(1);
         request();
       }
     }, 2200);
+    request();
   }
+  if (intro) startIntro();
   skip.addEventListener('click', () => {
     finish();
     paint(1);
@@ -166,15 +191,21 @@ export function initReel(root, base) {
   function openFilm() {
     if (intro) return;
     viewer.showModal();
-    stop();
+    document.dispatchEvent(new Event('studio-dialog'));
     video.src ||= new URL('reel/studio-film.mp4', base).href;
     video.play().catch(() => {});
   }
   play.addEventListener('click', openFilm);
   viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close());
+  viewer.querySelector('[data-replay]').addEventListener('click', () => {
+    if (preference.matches) return;
+    viewer.close();
+    startIntro();
+    skip.focus({ preventScroll: true });
+  });
   viewer.addEventListener('close', () => {
     video.pause();
-    sync();
+    document.dispatchEvent(new Event('studio-dialog'));
   });
   field.addEventListener('pointerdown', e => {
     press = e.clientX;
