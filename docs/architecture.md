@@ -1,20 +1,19 @@
 # Site architecture
 
-Vite builds one homepage and six static study documents. The site publishes under GitHub Pages project paths and custom domains. Native links, study content, the studio process, and direct contact details are available in the first HTML response.
+Vite prerenders nine static pages from one HTML shell. The homepage, work index, services and six concept studies have independent URLs, canonical metadata and structured data. Navigation, service chapters, permanent study pages and direct contact details are present in their HTML.
 
 | Location | Responsibility |
 | --- | --- |
-| `config/pages.js`, `index.html`, `work/*/index.html` | Compose the shared page shell at build time and emit each study at its own URL. |
-| `src/views/` | Render the navigation, sculpture, work archive, study pages, studio, estimator, and brief. |
-| `src/data/projects.js`, `src/data/offers.js` | Define the six concepts, project paths, build prices, and extras. |
-| `src/interactions/`, `src/main.js` | Enhance the cover, filtering, mobile navigation, estimate, and draft. |
-| `src/utils/` | Calculate scope, format the draft, escape HTML, and handle focus and contact links. |
-| `src/styles/` | Define fonts and shared tokens, followed by cover, archive, and studio layouts. |
-| `public/art/`, `public/showcase/`, `public/brand/` | Serve responsive artwork, interface previews, and mark exports. |
-| `config/site.js`, `content/seo/` | Generate canonical and social metadata, the sitemap, robots file, and public studio information. |
+| `config/pages.js`, `index.html`, `work/`, `services/` | Page entries, shell and metadata |
+| `src/views/` | Studio navigation, home sections, services, work archive, studies and booking |
+| `src/data/` | Concept studies, prices, extras, services, process and reel selection |
+| `src/interactions/reel.js` | Project portrait cards around a ring, animate the camera into the strip and manage playback |
+| `src/interactions/paper.js`, `sections.js` | Draw bending posters, synchronize pinned sections and handle manual selections |
+| `src/interactions/archive.js` | Work filters, hover previews, detail dialog and project links |
+| `src/interactions/estimate.js`, `brief.js` | Transfer the INR estimate and study reference into an editable WhatsApp draft |
+| `public/reel/`, `public/art/`, `public/showcase/`, `public/brand/` | Optimized scene media, project artwork, interfaces and identity assets |
+| `config/site.js`, `content/seo/` | Canonical origin, build revision, sitemap and discovery files |
 
-The estimator recomputes price and business days in the browser. A visitor can transfer that estimate into the brief alongside their notes. The inquiry prepares an encoded WhatsApp link. Fields stay in the current page until the visitor follows the link.
+The homepage pauses offscreen animation and video. Reduced motion presents the finished filmstrip and manual service and process controls. Native dialogs supply keyboard focus containment and Escape handling. The permanent study pages and services remain usable with scripts disabled.
 
-The cover’s pointer listener schedules a maximum of one frame per input batch. It releases its transform when the pointer leaves, the tab is hidden, or motion preferences change. Lighting choices are native radio inputs with CSS treatments.
-
-The Pages workflow uses `npm ci` and `npm run check` before uploading `dist/`. The local `npm run test:browser` suite exercises the deployed directory structure and interactions in Chrome.
+Pushes to `main` run the Pages workflow, validate the site and upload `dist/`. The local browser suite runs the production files under a project subpath and covers the interactions, 45 viewport sizes, all nine routes and the estimate-to-inquiry handoff.

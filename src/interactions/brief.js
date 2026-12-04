@@ -8,9 +8,10 @@ export function initBrief() {
     key, input: form.elements.namedItem(key), error: document.getElementById(key + '-error')
   }));
   const selected = new URLSearchParams(location.search).get('study');
-  const study = [...document.querySelectorAll('[data-study]')].find(item => item.dataset.study === selected);
+  const study = [...document.querySelectorAll('.site-footer a[href]')].find(link =>
+    selected && new URL(link.href).pathname.endsWith('/work/' + encodeURIComponent(selected) + '/'));
   if (study && !form.elements.message.value) {
-    form.elements.message.value = `I’d like to explore the direction of ${study.dataset.title} for my project.`;
+    form.elements.message.value = `I’d like to explore the direction of ${study.textContent} for my project.`;
   }
   function clear(field) {
     field.input.removeAttribute('aria-invalid');

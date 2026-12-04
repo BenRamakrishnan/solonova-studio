@@ -1,42 +1,61 @@
-import { initOrbit } from './interactions/orbit.js';
-import { initBrief } from './interactions/brief.js';
+import { initReel } from './interactions/reel.js';
+import { initSections } from './interactions/sections.js';
+import { initArchive } from './interactions/archive.js';
 import { initEstimate } from './interactions/estimate.js';
+import { initBrief } from './interactions/brief.js';
 
-function initMenu() {
-  const menu = document.querySelector('.small-nav');
-  const toggle = menu.querySelector('summary');
-  document.addEventListener('click', event => {
-    if (!menu.open) return;
-    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false;
-      toggle.focus();
-    }
-  });
-  window.matchMedia('(min-width: 701px)').addEventListener('change', () => { menu.open = false; });
+const base = new URL(document.body.dataset.base || './', location.href);
+const menu = document.getElementById('site-menu');
+const toggle = document.querySelector('.menu-button');
+toggle.hidden = false;
+toggle.addEventListener('click', () => {
+  menu.showModal();
+  toggle.setAttribute('aria-expanded', 'true');
+  document.dispatchEvent(new Event('studio-dialog'));
+});
+menu.querySelector('[data-close]').addEventListener('click', () => menu.close());
+menu.addEventListener('click', e => {
+  if (e.target.closest('a')) menu.close();
+});
+menu.addEventListener('close', () => {
+  toggle.setAttribute('aria-expanded', 'false');
+  document.dispatchEvent(new Event('studio-dialog'));
+});
+
+const header = document.querySelector('.site-header');
+let frame = 0;
+function headerTone() {
+  frame = 0;
+  const layer = document
+    .elementsFromPoint(innerWidth * 0.52, Math.min(65, innerHeight * 0.25))
+    .map(el => el.closest('[data-header]'))
+    .find(Boolean);
+  if (layer) header.dataset.tone = layer.dataset.header;
 }
-function initWork() {
-  const filter = document.querySelector('#work-filter');
-  if (!filter) return;
-  const list = document.querySelector('.work-list');
-  const items = [...list.children];
-  function filterWork() {
-    let count = 0;
-    for (const item of items) {
-      item.hidden = filter.value !== 'all' && item.dataset.category !== filter.value;
-      if (!item.hidden) count++;
-    }
-    list.classList.toggle('filtered', filter.value !== 'all');
-    document.getElementById('filter-status').textContent = `${count} ${count === 1 ? 'study' : 'studies'} shown.`;
+function requestTone() {
+  if (!frame) frame = requestAnimationFrame(headerTone);
+}
+window.addEventListener('scroll', requestTone, { passive: true });
+window.addEventListener('resize', requestTone);
+function revealBooking() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.booking-tools details')) target.open = true;
+  if (location.hash === '#contact' && new URLSearchParams(location.search).has('study')) {
+    const inquiry = document.getElementById('inquiry');
+    if (inquiry) inquiry.open = true;
   }
-  filter.addEventListener('change', filterWork);
-  filterWork();
-  filter.closest('.archive-tools').hidden = false;
 }
-initMenu();
-initWork();
+window.addEventListener('hashchange', revealBooking);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const section = document.getElementById(a.hash.slice(1));
+  if (section?.matches('.booking-tools details')) section.open = true;
+});
+revealBooking();
 initBrief();
 initEstimate();
-initOrbit(document.querySelector('.orbit-stage'));
+initArchive();
+initSections(base);
+initReel(document.querySelector('.reel-cover'), base);
+requestTone();

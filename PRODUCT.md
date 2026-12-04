@@ -12,4 +12,4 @@ The estimator uses Indian rupees and business days. Fees begin at ₹14,999. The
 
 ## Platform
 
-The site is a responsive, static website on GitHub Pages. The homepage and six study pages are directly addressable. Keyboard users and visitors with reduced motion can explore the work and contact the studio. The estimator and draft builder run in the browser.
+The site is a responsive, static website on GitHub Pages. The homepage, work index, services and six study pages are directly addressable. Keyboard users and visitors with reduced motion can explore the work and contact the studio. The estimator and draft builder run in the browser.

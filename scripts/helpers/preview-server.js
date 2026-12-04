@@ -7,7 +7,7 @@ const mime = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
   '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
-  '.txt': 'text/plain', '.xml': 'application/xml'
+  '.mp4': 'video/mp4', '.txt': 'text/plain', '.xml': 'application/xml'
 };
 
 export function createPreviewServer({ root = path.resolve('dist'), base = '/solonova-studio/' } = {}) {

@@ -4,6 +4,8 @@ Solonova is Ben’s independent web design and development studio in India. The 
 
 ## Studio and booking
 
+- [Browse all six concept studies](__SITE_URL__work/)
+- [Explore the five studio services](__SITE_URL__services/)
 - [Studio and process](__SITE_URL__#studio)
 - [Estimate a project in INR](__SITE_URL__#calculator)
 - [Prepare a project brief or contact Ben](__SITE_URL__#contact)

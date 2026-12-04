@@ -1,33 +1,29 @@
+import { reelShots } from '../data/studio.js';
 import { arrow } from './layout.js';
 
-const sculptureSizes = '(max-width: 700px) 70vw, (max-width: 950px) 45vw, (max-width: 1600px) 42vw, 704px';
-
 export function hero() {
-  return `<section class="cover" id="hero-root" aria-labelledby="studio-title">
-    <div class="frame cover-frame">
-      <h1 class="masthead" id="studio-title" aria-label="Solonova">SOLONOVA</h1>
-      <div class="cover-intro">
-        <p class="cover-line">Independent web design<br> and development.</p>
-        <p class="cover-description">I’m Ben. I build brand sites, online stores, and web apps, from the first sketch to the final handover.</p>
-        <a class="action action-light" href="#work">Explore the work ${arrow('down')}</a>
-      </div>
-      <figure class="orbit-stage" aria-label="Interactive studio sculpture">
-        <div class="orbit-plane"><picture>
-          <source type="image/avif" srcset="/art/orbit-420.avif 420w, /art/orbit-620.avif 620w, /art/orbit-1120.avif 1120w" sizes="${sculptureSizes}">
-          <img class="orbit-sculpture" src="/art/orbit-740.webp"
-          srcset="/art/orbit-420.webp 420w, /art/orbit-740.webp 740w, /art/orbit-1120.webp 1120w"
-          sizes="${sculptureSizes}" width="1295" height="1214" fetchpriority="high" alt="A fluted resin ribbon looping twice into a sculptural S." draggable="false"></picture></div>
-      </figure>
-      <div class="cover-colophon">
-        <span class="location">India <span class="coordinate-rule"></span> Worldwide</span>
-        <fieldset class="lights"><legend>Studio light</legend>
-          <div class="light-options">
-            ${[['ember', 'Ember'], ['iris', 'Iris'], ['tide', 'Tide']].map(([id, label], i) => `<label class="light-choice ${id}">
-              <input type="radio" name="orbit-light" value="${id}" ${i === 0 ? 'checked' : ''}><span class="chip" aria-hidden="true"></span><span class="light-name">${label}</span>
-            </label>`).join('')}
-          </div>
-        </fieldset>
-      </div>
-    </div>
+  const cards = [...reelShots, ...reelShots]
+    .map(
+      (
+        [shot, label],
+        i
+      ) => `<div class="film-card" data-shot="${shot}" style="--slot:${i};--offset:${i - 5}" aria-hidden="true">
+    <img src="/reel/${shot}-small.webp" width="200" height="310" alt="" draggable="false" decoding="async"${i > 6 ? ' loading="lazy"' : ''}><span>${label}</span></div>`
+    )
+    .join('');
+  return `<section class="reel-cover" id="hero-root" aria-labelledby="hero-title" data-header="sky">
+    <picture class="sky-picture"><source media="(max-width: 650px)" srcset="/reel/sky-mobile.avif"><img src="/reel/sky.avif" width="1600" height="1000" fetchpriority="high" alt=""></picture>
+    <div class="sky-shade"></div>
+    <div class="reel-field" aria-hidden="true"><div class="film-track">${cards}</div><span class="reel-cursor mono">Play</span></div>
+    <div class="reel-intro" aria-hidden="true"><span class="intro-monogram">Solo.</span><span class="intro-meter"><small>Studio reel</small><b>000</b><i>%</i></span></div>
+    <button class="skip-intro mono" type="button" hidden>Skip intro</button>
+    <div class="reel-bottom"><div><h1 id="hero-title">Websites with a <em>point of view.</em></h1>
+      <p>Independent web design and development by Ben.<br>Brand sites, storefronts, and digital products.</p></div>
+      <div class="reel-actions"><a href="#work" class="action light">Explore the work ${arrow()}</a><a href="#contact" class="action outline">Start a project</a></div></div>
+    <button class="reel-pause mono" type="button" aria-pressed="false" hidden>Pause motion</button>
+    <button class="reel-play mono" type="button" hidden><span aria-hidden="true">▶</span> Play reel</button>
+    <dialog class="film-viewer" aria-labelledby="film-heading"><div class="film-view-head"><h2 id="film-heading">Studio reel</h2><button type="button" data-close>Close ×</button></div>
+    <video controls playsinline preload="none" aria-label="Solonova studio film, a silent montage of studio artwork and website concepts"></video>
+    <p class="mono">Solonova Studio · Silent film</p></dialog>
   </section>`;
 }

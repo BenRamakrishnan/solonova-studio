@@ -2,25 +2,34 @@ import { offers, extras, formatPrice } from '../data/offers.js';
 import { estimateScope } from '../utils/scope.js';
 import { inquiryUrl, studioContact } from '../utils/contact.js';
 import { escapeHtml as e } from '../utils/html.js';
-import { arrow } from './layout.js';
+import { arrow, ticker } from './layout.js';
 
-export function estimator() {
+function estimator() {
   const initial = offers[1];
-  const spec = estimateScope({ type: initial.name, sections: 5, basePrice: initial.price, baseDays: initial.days });
-  return `<section id="calculator" class="estimator section-space" aria-labelledby="estimate-heading"><div class="frame">
+  const spec = estimateScope({
+    type: initial.name,
+    sections: 5,
+    basePrice: initial.price,
+    baseDays: initial.days
+  });
+  return `<section class="estimator" aria-labelledby="estimate-heading"><div class="frame">
     <div class="section-intro"><h2 id="estimate-heading">Price your project.</h2><p>Choose a starting point. Adjust the scope to see the fee and timeline in Indian rupees and business days.</p></div>
     <noscript><p>Website builds start at ₹14,999. <a href="#contact">Contact the studio for an estimate.</a></p></noscript>
     <div class="estimate-layout" id="estimate-tool" hidden>
       <div class="estimate-inputs">
         <div class="estimate-field"><label for="calc-type">What are we building?</label>
-          <select id="calc-type">${offers.map((o,i)=>`<option value="${o.price}" data-days="${o.days}" data-name="${e(o.name)}" ${i===1?'selected':''}>${e(o.name)}</option>`).join('')}</select>
+          <select id="calc-type">${offers.map((o, i) => `<option value="${o.price}" data-days="${o.days}" data-name="${e(o.name)}" ${i === 1 ? 'selected' : ''}>${e(o.name)}</option>`).join('')}</select>
           <small id="calc-base-summary">Includes three sections.</small></div>
         <div class="estimate-field"><div class="range-label"><label for="calc-pages">Sections</label><output for="calc-pages" id="page-count-val">5</output></div>
           <input type="range" id="calc-pages" aria-describedby="section-price" min="1" max="10" value="5" step="1">
           <small id="section-price">₹1,500 per section after the first three.</small></div>
         <fieldset class="extras"><legend>Additional features</legend>
-          ${extras.map(x=>`<label class="extra"><input type="checkbox" class="calc-addon" value="${x.price}" data-feature="${e(x.name)}" ${x.priority ? 'data-priority="true" aria-describedby="priority-note"' : ''}>
-            <span>${e(x.name)}${x.priority ? ' <small>(up to 2 days faster)</small>' : ''}</span><span class="extra-price">+₹${formatPrice(x.price)}</span></label>`).join('')}
+          ${extras
+            .map(
+              x => `<label class="extra"><input type="checkbox" class="calc-addon" value="${x.price}" data-feature="${e(x.name)}" ${x.priority ? 'data-priority="true" aria-describedby="priority-note"' : ''}>
+            <span>${e(x.name)}${x.priority ? ' <small>(up to 2 days faster)</small>' : ''}</span><span class="extra-price">+₹${formatPrice(x.price)}</span></label>`
+            )
+            .join('')}
           <small id="priority-note" hidden>This scope already has the shortest delivery window.</small>
         </fieldset>
       </div>
@@ -38,13 +47,12 @@ export function estimator() {
 }
 
 export function contact() {
-  return `<section id="contact" class="contact section-space" aria-labelledby="contact-heading"><div class="frame contact-layout">
-    <div class="contact-copy"><h2 id="contact-heading">Start a<br>project.</h2>
-      <p>Share what you’re making and what the website needs to do. I’ll help you work out the next step.</p>
-      <a class="contact-email" href="mailto:${studioContact.email}">${studioContact.email} ${arrow()}</a>
-      <div class="direct-links"><a class="text-link" href="${e(inquiryUrl)}" target="_blank" rel="noopener">WhatsApp ${arrow()}</a>
-      <a class="text-link" href="tel:${studioContact.phone}">Call the studio ${arrow()}</a></div>
-    </div>
+  return `<section class="contact-area" id="contact" data-header="light"><div class="contact-rails" aria-hidden="true">${ticker(false, true)}${ticker(true, true)}</div><div class="frame">
+    <small class="mono">(06) Let’s talk</small><h2 class="statement">What are you<br><em>building next?</em></h2>
+    <div class="contact-lead"><div><p>Tell me what you’re making. We’ll find the right shape for its home on the web.</p><a class="contact-email" href="mailto:${studioContact.email}">${studioContact.email}</a></div>
+    <a href="#inquiry" class="talk-orb mono">Start a brief ${arrow()}</a></div>
+    <div class="booking-tools"><details id="calculator"><summary>Estimate your project <span class="plus" aria-hidden="true"></span></summary>${estimator()}</details>
+    <details id="inquiry"><summary>Write a project brief <span class="plus" aria-hidden="true"></span></summary><div class="brief-columns"><div class="brief-aside"><p>Prefer a conversation?</p><a class="text-link" href="${e(inquiryUrl)}" target="_blank" rel="noopener">WhatsApp ${arrow()}</a><a class="text-link" href="tel:${studioContact.phone}">Call the studio ${arrow()}</a></div>
     <form id="inquiry-form" class="brief-form" hidden novalidate>
       <h3>Project brief</h3>
       <p>Create a private draft to review and send in WhatsApp.</p>
@@ -65,6 +73,7 @@ export function contact() {
         <textarea id="contact-message" name="message" rows="3" maxlength="8000" required aria-describedby="message-error"></textarea><span id="message-error" class="field-error" hidden></span></div>
       <button type="submit" class="action action-dark">Prepare WhatsApp draft ${arrow('forward')}</button>
       <div id="form-feedback" class="form-feedback" role="status" hidden></div>
-    </form>
-  </div></section>`;
+    </form></div></details>
+    <details id="comparison"><summary>Booking &amp; delivery terms <span class="plus" aria-hidden="true"></span></summary><div class="terms-copy"><p>Focused sprints start at ₹14,999 and can begin with a two-day build. Timing depends on the agreed scope. Pay 50% at booking and 50% at verified launch via UPI, Razorpay, or bank transfer.</p><p>If the staging review link misses the agreed sprint window or the build fails the agreed specification, you receive a full refund. We confirm the terms before kickoff.</p><p>The handover includes the full source, Git history, and 14 days of post-launch warranty and revisions.</p></div></details>
+    </div></div></section>`;
 }

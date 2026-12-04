@@ -1,6 +1,6 @@
 # Solonova Studio
 
-An independent web design studio website with a tactile cover, six self-initiated portfolio studies, and a live INR estimate that carries into a WhatsApp brief. [Live website](https://benramakrishnan.github.io/solonova-studio/)
+An independent web design studio with an interactive filmstrip, six self-initiated portfolio studies, five service chapters and an INR estimate that carries into an editable WhatsApp brief. [Live website](https://benramakrishnan.github.io/solonova-studio/)
 
 ## Development
 

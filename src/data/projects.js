@@ -28,6 +28,7 @@ export const archive = [
   },
   {
     slug: "lumina",
+    galleryAlt: "Interlocking cyan glass blocks splitting a beam of blue light.",
     displayTitle: "Lumina Engine",
     category: "saas",
     discipline: "Product design",
@@ -39,6 +40,7 @@ export const archive = [
   },
   {
     slug: "apex",
+    galleryAlt: "Brushed silver fins rising from stone into a pale blue sky.",
     displayTitle: "Apex Terminal",
     category: "saas",
     discipline: "Financial technology",
@@ -50,6 +52,7 @@ export const archive = [
   },
   {
     slug: "kroma",
+    galleryAlt: "A cinema lens reflecting violet light against an orange backdrop.",
     displayTitle: "Kroma Labs",
     category: "landing",
     discipline: "Product launch",

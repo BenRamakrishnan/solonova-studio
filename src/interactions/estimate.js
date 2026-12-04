@@ -44,6 +44,7 @@ export function initEstimate() {
     document.getElementById('contact-budget').value = budgetBand(spec.total);
     document.getElementById('contact-timeline').value = spec.days <= 2 ? '48h' : spec.days <= 7 ? '1week' : '2weeks';
     field.dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById('inquiry').open = true;
     scrollToSection('inquiry-form', 'contact-name');
   });
   update();

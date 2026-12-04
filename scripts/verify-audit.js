@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import postcss from 'postcss';
+import { entries } from '../config/pages.js';
 import { archive, studyPath } from '../src/data/projects.js';
 import { normalizeSiteUrl } from '../config/site.js';
 
@@ -41,8 +42,15 @@ function verifyResource(reference, base) {
 }
 const sitemap = readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const discovery = readFileSync(path.join(dist, 'llms.txt'), 'utf8');
-for (const project of [null, ...archive]) {
-  const url = new URL(project ? studyPath(project) : '', site);
+const routes = [
+  { path: '', type: 'ProfessionalService' },
+  { path: 'work/', type: 'CollectionPage' },
+  { path: 'services/', type: 'WebPage' },
+  ...archive.map(project => ({ path:studyPath(project), type:'CreativeWork', project }))
+];
+assert.deepEqual(routes.map(route => route.path + 'index.html'), entries);
+for (const {path: route, type, project} of routes) {
+  const url = new URL(route, site);
   const html = pageContent(url);
   const image = new URL(project ? project.image : 'og-image.jpg', site).href;
   assert.ok(!/__(?:PAGE|SITE|BUILD|SOCIAL|STUDY)_[A-Z_]+__/.test(html), 'template placeholders resolve');
@@ -55,7 +63,7 @@ for (const project of [null, ...archive]) {
   assert.ok(discovery.includes(url.href));
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
   assert.equal(schema.url, url.href);
-  assert.equal(schema['@type'], project ? 'CreativeWork' : 'ProfessionalService');
+  assert.equal(schema['@type'], type);
   if (project) assert.equal(schema.name, project.displayTitle);
   if (process.env.GITHUB_SHA) assert.ok(html.includes(`name="build-revision" content="${process.env.GITHUB_SHA}"`));
   verifyResource(image, url);
@@ -63,6 +71,11 @@ for (const project of [null, ...archive]) {
   for (const match of html.matchAll(/\ssrcset="([^"]+)"/g)) {
     for (const entry of match[1].split(',')) verifyResource(entry.trim().split(/\s+/)[0], url);
   }
+}
+for (const clip of ['studio-film','design-loop','material-loop']) {
+  const resource = new URL('reel/' + clip + '.mp4', site);
+  verifyResource(resource, site);
+  assert.equal(readFileSync(localPath(resource)).subarray(4,8).toString(), 'ftyp');
 }
 for (const file of assets) {
   if (file.endsWith('.webp')) {

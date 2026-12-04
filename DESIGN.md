@@ -1,36 +1,46 @@
-# Solonova design
+# Solonova Studio design
 
-The independent studio identity pairs an oversized wordmark with a fluted orange resin S. On the homepage the sculpture crosses the last letters of the name. A move across the cover tilts it toward the pointer. Ember, Iris, and Tide let a visitor try three lighting treatments.
+The homepage opens with a ring of portrait frames. As the camera moves through the ring, the portraits become a filmstrip against a blue and peach sky. The six self-initiated website concepts provide the content of the reel, gallery and work index. [Live website](https://benramakrishnan.github.io/solonova-studio/)
 
-## Reference study
+## Reference
 
-The four references informed different decisions in the new identity. The artwork, mark, copy, and layouts belong to this implementation.
+The December redesign follows the home, work and services experiences of [SoConn Media](https://soconn-media.vercel.app/). The opening camera move, black gallery, pinned service posters, five-stage process, hover previews and contact composition informed the implementation. The imagery, studio identity, film, services and booking copy were developed for Solonova.
 
-| Reference | Observation | SOLONOVA application |
-| --- | --- | --- |
-| [amitch.design](https://www.amitchdesign.com/) | Physical objects invite exploration on a dark field. | A single resin sculpture responds directly to the pointer. |
-| [Britt Taylor](https://btay.ca/) | Illustration gives the portfolio a personality before the visitor opens a project. | The orbital mark and the sculpture share a recognizable silhouette. |
-| [L’Étude](https://letude.group/) | Work moves between image-led spreads and a compact index. | Two photographic covers introduce four interface studies. Each project has a permanent page. |
-| [The Future in Black](https://www.thefutureinblack.com/) | Oversized lettering anchors compositions that layer type and artwork. | The lilac wordmark holds the first screen together. On phones the sculpture sits between the name and the introduction. |
+## Interaction
 
-## Composition and behavior
+- Drag the filmstrip or move the pointer over it. Select a frame or **Play reel** to watch the silent 14-second film. The intro offers a skip control and plays once per tab. **Pause motion** also switches the service and process sequences to manual controls.
+- In the gallery, hovering reveals the corresponding interface. The work index provides category filters, a full-screen project viewer and a permanent page for every study.
+- Five sets of editorial posters introduce the services. The process icons move from the introductory sentence to a timeline whose stages support scrolling, touch and keyboard input.
+- The services page links directly to each photographic chapter. The booking section retains the INR estimate, editable project brief, WhatsApp draft, email and terms.
 
-Use plum behind the opening spread and the estimate. Use warm paper for the portfolio and pricing controls, lilac for the studio process, and persimmon for the inquiry. Bricolage Grotesque carries the headings and prices. DM Sans carries the details. The sections share a left edge. Project photography keeps its own colors. [Color and type tokens](docs/design-tokens.md)
+## Identity
 
-The work index identifies all six projects as self-initiated studies. The flagship pages pair a concept cover with the actual website preview. “View the interface” takes the visitor directly there. The project brief can carry the selected study or a configured INR estimate. Native radio controls, selects, links, and disclosures support the keyboard. Reduced motion holds the sculpture still while preserving its lighting controls.
+Instrument Serif and its italic cut carry the studio wordmark and editorial headlines. Geist and Geist Mono carry navigation, controls, process titles and captions. The S monogram is an outline of the licensed display face with a pink full stop. Both the monogram and the social card can be regenerated from the [brand generator](scripts/generate-brand-assets.mjs). Palette values and type roles are recorded in the [design tokens](docs/design-tokens.md).
 
-## Artwork
+## Original imagery
 
-The built-in ImageGen tool produced three original assets. The sculpture uses a transparent background. The architecture and jewelry images are concept art. The portfolio’s interface images come from the project's existing six previews. The display versions are kept together in [public/art](public/art/). The vector mark is defined in [layout.js](src/views/layout.js) and exported with [the brand generator](scripts/generate-brand-assets.mjs).
+The six interface previews in [the showcase](public/showcase/) are the original project designs. The studio stills depict creative work for art direction. The generated photographs are illustrative. The silent film combines the studio stills, concept art and interface captures and is served on demand. [Optimized artwork and films](public/reel/)
 
 <details>
 <summary>Image generation prompts and saved assets</summary>
 
-### Studio sculpture
+### Sunset background
 
-[AVIF](public/art/orbit-1120.avif) · [WebP](public/art/orbit-1120.webp)
+[Desktop sky](public/reel/sky.avif) · [Phone crop](public/reel/sky-mobile.avif)
 
-> Use case: stylized-concept. Create a single isolated signature sculpture for Solonova, an independent digital design studio, as a genuinely transparent PNG with empty alpha around its silhouette and transparent holes. One large, bold, industrially feasible continuous ribbon twisting into a compact open S-shaped double orbit, like a stack of wide elliptical coils banked on a strong diagonal. A thick ribbed strip of translucent persimmon orange and cherry red polished optical resin. The ribbon surface consists of closely packed parallel fluted ridges that catch a broad softbox with gorgeous crisp cream highlights, internally refracted amber and deep burgundy shadows. Two offset overlapping elliptical lobes with clearly open negative spaces so the underlying page can be seen. Tactile manufactured object, photographed like contemporary art direction, strong architectural contours, restrained material realism. Three-quarter macro product portrait, whole object fully in frame, centered, near-square composition with 7 percent margin, slightly wider than tall. Floating, no floor, no background, no shadow plane, no supporting objects, no text, no watermark, no stars or cosmic imagery. The silhouette must be very legible on an almost-black aubergine website.
+> Generate a photorealistic, filmic 3:2 landscape background photograph for a high-end digital studio motion reel. Only an open evening sky. The upper two-thirds is softly textured periwinkle and silvery cornflower blue sky with diffuse indigo wisps, the lower third is a soft peach, pink and amber afterglow above a very low pale blue-violet cloud bank. Quiet center, inviting light, subtle analog grain, medium-low contrast. The viewpoint is up in the air. No sun disc, no land, no sea, no horizon objects, no text, no logos, no stars, no borders. This photograph will be cropped horizontally to a wide full-screen hero and vertically on a phone.
+
+### Editorial stills
+
+The six outputs are [direction](public/reel/direction-wide.webp), [architecture](public/reel/stone-wide.webp), [jewelry](public/reel/silver-wide.webp), [camera](public/reel/camera-wide.webp), [workstation](public/reel/studio-wide.webp), and [acrylic study](public/reel/object-wide.webp).
+
+> Create ONE carefully aligned photography contact sheet, exact 3 columns and 2 rows of six different edge-to-edge portrait photographs. Master canvas landscape 3:2. Equal-size square cells aligned perfectly with no gutters, frames, text or dividers. Art direction for a contemporary Indian independent digital design studio: (top left) a candid Indian woman creative director in cobalt workwear handling bold orange color swatches in warm daylight in a real studio; (top middle) close crop of a pale cream architectural spiral against an azure sky with afternoon shadows; (top right) a sculptural silver ring on rich wine red folds of satin lit like fashion editorial; (bottom left) a hand in a dark studio turning the focus ring on a vintage cinema camera, with teal edge light; (bottom middle) actual close side-view of a designer's hands at a laptop laying out a website in a sunlit workroom, papers and sketches, realistic reflections; (bottom right) a striking luminous vermilion orange translucent folded acrylic object against a pale pink photographic sweep. All six should feel like expensive analogue magazine photographs with bold tones, tactile material, black details, subtle paper grain, beautiful color and directional light. Important exact six panels and no type, no handwriting, no interface labels, no text or logos.
+
+### Concept gallery art
+
+[Lumina](public/reel/cover-lumina.webp) · [Apex](public/reel/cover-apex.webp) · [Kroma](public/reel/cover-kroma.webp)
+
+> Create a single high-end art direction triptych as one 3:2 landscape image, three distinct edge-to-edge vertical photographic panels exactly equal in width, with straight invisible boundaries at one-third and two-thirds and no type, logos, borders, gutters or graphic overlay. Each panel will serve as the cover of a different digital design portfolio project. LEFT: a genuine macro still life of translucent icy cyan optical glass cubes interlocking and splitting a clean beam of afternoon blue light, dark teal studio around them, bold geometric and luminous texture for an AI workflow concept. MIDDLE: an architectural sculpture of ascending parallel brushed silver fins rising from sandy stone against a bright pale blue sky, warm sun glancing off the fine metal surfaces, strong cropped upward composition, luxurious and quiet for an independent financial interface study. RIGHT: close macro detail of a vintage cinema lens, circular black textured barrel and a vivid lilac and orange light reflected in its glass, against a rich violet and tangerine studio set, vivid analogue color. Real physical objects, premium editorial photography, a tactile three-photo story. Fill the canvas precisely and keep all three compositions vertically crop friendly.
 
 ### Strata architecture
 
